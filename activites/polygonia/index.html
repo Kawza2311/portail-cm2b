@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polygonia – Les polygones CM2</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.45;color:#1d2a44;background:#f4f6fb}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+header{background:#1d3557;color:#fff;padding:14px 16px 0}
+header h1{margin:0 0 4px;font-size:1.45em}
+header p{margin:0 0 10px;font-size:.9em;opacity:.9}
+.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:0}
+.tab{flex:0 0 auto;border:none;border-radius:12px 12px 0 0;padding:10px 14px;background:#457b9d;color:#fff;font-weight:600;font-size:.92em}
+.tab.on{background:#f4f6fb;color:#1d3557}
+main{max-width:980px;margin:0 auto;padding:14px 12px 40px}
+.comp{background:#fff;border-left:7px solid #2a9d8f;border-radius:12px;padding:12px 14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.comp .code{display:inline-block;background:#2a9d8f;color:#fff;font-weight:700;border-radius:8px;padding:2px 9px;margin-right:6px}
+.comp .reinv{font-size:.88em;color:#4a5872;margin-top:6px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sb{border:2px solid #a8b8d0;background:#fff;border-radius:22px;padding:7px 14px;font-weight:600;color:#1d3557;font-size:.92em}
+.sb.on{background:#1d3557;border-color:#1d3557;color:#fff}
+.sb .ok{color:#2a9d8f;margin-left:4px}
+.sb.on .ok{color:#9ff0e4}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 5px rgba(0,0,0,.07);margin-bottom:14px}
+h2{margin:0 0 10px;font-size:1.25em;color:#1d3557}
+h3{margin:14px 0 6px;font-size:1.05em;color:#1d3557}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fcard{border:2px solid #dbe4f0;border-radius:14px;padding:8px 10px;text-align:center;background:#fbfcff}
+.fcard .ft{display:block;font-weight:700;color:#1d3557;margin-top:2px}
+.fcard span{font-size:.92em}
+svg.fig{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.box{border-radius:12px;padding:10px 14px;margin:10px 0}
+.box.key{background:#fff6dd;border:2px dashed #e9c46a}
+.box.tip{background:#e7f6f3;border:2px solid #9fd8cd}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95em}
+th,td{border:1px solid #c8d3e3;padding:7px 8px;text-align:center}
+th{background:#e8eef8}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.legend div{display:flex;align-items:center;gap:6px}
+.lvl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lb{border:2px solid #e9c46a;background:#fff;border-radius:10px;padding:6px 12px;font-weight:600}
+.lb.on{background:#e9c46a}
+.prog{height:10px;background:#e1e7f0;border-radius:6px;overflow:hidden;margin:6px 0 12px}
+.prog div{height:100%;background:#2a9d8f;transition:width .3s}
+.qhead{display:flex;justify-content:space-between;font-size:.9em;color:#4a5872}
+.qtext{font-size:1.1em;font-weight:600;margin:8px 0 10px}
+.qfig{margin:6px 0 12px}
+.qfig svg.fig{max-width:330px}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ans{border:2px solid #a8b8d0;background:#fff;border-radius:12px;padding:12px;text-align:center;font-size:1em;color:#1d2a44}
+.ans.fig{padding:4px}
+.ans.fig svg{max-width:200px}
+.ans.sel{border-color:#1d3557;background:#e8eef8;box-shadow:0 0 0 3px #a8c5e8}
+.ans.good{border-color:#2a9d8f;background:#dff5f0}
+.ans.bad{border-color:#e76f51;background:#fde9e3}
+.ans:disabled{cursor:default;color:#1d2a44}
+.numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.numrow input{font:inherit;font-size:1.2em;width:120px;padding:8px 10px;border:2px solid #a8b8d0;border-radius:10px;text-align:center}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;display:none}
+.fb.good{display:block;background:#dff5f0;border:2px solid #2a9d8f}
+.fb.try{display:block;background:#fff4dc;border:2px solid #e9c46a}
+.fb.bad{display:block;background:#fde9e3;border:2px solid #e76f51}
+.actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:11px 18px;font-weight:700;background:#1d3557;color:#fff}
+.btn.sec{background:#fff;color:#1d3557;border:2px solid #1d3557}
+.btn:disabled{opacity:.4;cursor:default}
+.score{font-size:1.6em;font-weight:800;color:#1d3557}
+.stars{font-size:1.6em;letter-spacing:4px}
+.corr{border-top:1px solid #dbe4f0;padding:10px 0}
+.corr .r{font-weight:700}
+.corr .ok{color:#1e8a7a}.corr .ko{color:#c4492b}
+.small{font-size:.9em;color:#4a5872}
+@media (max-width:520px){body{font-size:17px}.answers{grid-template-columns:1fr 1fr}.ans{padding:10px 6px}}
+
+header{background:linear-gradient(135deg,#1d3557,#2d5a87);position:relative;overflow:hidden}
+header .deco{position:absolute;right:8px;top:6px;width:230px;height:80px;opacity:.35;pointer-events:none}
+header h1{position:relative}
+#badges{font-size:.9em;margin:0 0 10px;position:relative}
+.bd{display:inline-block;margin:0 2px;filter:grayscale(1);opacity:.45;font-size:1.15em}
+.bd.got{filter:none;opacity:1}
+.tab.ch{background:#e9c46a;color:#3d2c00}
+.tab.ch.on{background:#f4f6fb;color:#1d3557}
+.land{font-size:1.35em;font-weight:800;color:#1d3557;margin:2px 0 10px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.spot{position:relative;border:3px solid #a8c5e8;background:#fff;border-radius:18px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:#1d2a44}
+.spot .num{position:absolute;top:8px;left:12px;font-weight:800;color:#457b9d}
+.spot .ic{font-size:2.4em}
+.spot .nm{font-weight:800;color:#1d3557}
+.spot .cd{font-size:.88em;color:#4a5872}
+.spot .st{font-size:.9em;font-weight:700;color:#457b9d}
+.spot.won{border-color:#2a9d8f;background:#effaf7}
+.spot.won .st{color:#1e8a7a}
+.spot.final{border-color:#e9c46a;background:#fffaf0}
+.intro{border-top:6px solid #e9c46a}
+.box.win{background:#e3f7ef;border:2px solid #2a9d8f}
+.bilan{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bilan ul{margin:4px 0;padding-left:20px}
+.bilan li{margin:4px 0}
+.chartbox{margin:14px 0 6px;border:1px solid #e3e8f0;border-radius:12px;padding:10px 12px;background:#fbfcff}
+.ctitle{font-weight:700;color:#1d3557;margin-bottom:4px}
+svg.chart{width:100%;height:auto;display:block}
+.corrbox{margin-top:12px}
+.corrbox summary{cursor:pointer;font-weight:700;color:#1d3557;padding:6px 0}
+@media (max-width:520px){.bilan{grid-template-columns:1fr}header .deco{display:none}.map{grid-template-columns:1fr 1fr;gap:10px}.spot{padding:12px 6px}.spot .ic{font-size:2em}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="deco" viewBox="0 0 230 80"><polygon points="20,70 50,15 80,70" fill="none" stroke="#fff" stroke-width="3"/><rect x="95" y="25" width="45" height="45" fill="none" stroke="#fff" stroke-width="3"/><polygon points="175,15 205,42 175,70 145,42" fill="none" stroke="#fff" stroke-width="3"/><polygon points="160,78 225,78 212,58 172,58" fill="none" stroke="#e9c46a" stroke-width="2"/></svg>
+  <h1>🗺️ Polygonia – le pays des polygones</h1>
+  <p id="badges"></p>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main id="main"></main>
+<script>
+
+/* ---------- Hasard reproductible ---------- */
+function RND(seed){
+  var a=seed>>>0;
+  var f=function(){a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};
+  return {
+    r:f,
+    int:function(x,y){return x+Math.floor(f()*(y-x+1));},
+    pick:function(arr){return arr[Math.floor(f()*arr.length)];},
+    shuffle:function(arr){var c=arr.slice();for(var i=c.length-1;i>0;i--){var j=Math.floor(f()*(i+1));var t=c[i];c[i]=c[j];c[j]=t;}return c;}
+  };
+}
+
+/* ---------- Formes ---------- */
+function triSides(ab,ac,bc){
+  var x=(ac*ac+ab*ab-bc*bc)/(2*ab);var y=Math.sqrt(Math.max(ac*ac-x*x,0.01));
+  return [[0,0],[ab,0],[x,-y]];
+}
+function shape(kind,R,d){
+  var s={pts:[],ticks:[],rights:[],par:[]};
+  switch(kind){
+    case 'tri-eq': s.pts=[[0,-0.866],[-0.5,0],[0.5,0]];s.ticks=[1,1,1];s.par=[0,0,0];break;
+    case 'tri-iso':
+      var b=1,h;
+      if(d){h=Math.sqrt(d.leg*d.leg-d.base*d.base/4);b=d.base;}else{h=R.pick([0.3,1.2,1.45,1.7]);}
+      s.pts=[[0,-h],[-b/2,0],[b/2,0]];s.ticks=[1,0,1];s.par=[0,0,0];break;
+    case 'tri-rect':
+      var ab=1,ac=R.pick([0.55,0.65,1.6,1.8]);
+      if(d){ab=d.ab;ac=d.ac;}
+      s.pts=[[0,0],[ab,0],[0,-ac]];s.rights=[0];s.ticks=[0,0,0];s.par=[0,0,0];break;
+    case 'tri-rectiso': s.pts=[[0,0],[1,0],[0,-1]];s.rights=[0];s.ticks=[1,0,1];s.par=[0,0,0];break;
+    case 'tri-quel':
+      var t=d?[d.ab,d.ac,d.bc]:R.pick([[7,5,3],[8,5,4],[9,7,4],[0.966,0.866,0.707]]);
+      s.pts=triSides(t[0],t[1],t[2]);s.ticks=[0,0,0];s.par=[0,0,0];break;
+    case 'carre': s.pts=[[0,0],[1,0],[1,-1],[0,-1]];s.rights=[0,1,2,3];s.ticks=[1,1,1,1];s.par=[1,2,1,2];break;
+    case 'rect':
+      var l=d?d.l/d.L:R.pick([0.5,0.56,0.62]);
+      s.pts=[[0,0],[1,0],[1,-l],[0,-l]];s.rights=[0,1,2,3];s.ticks=[1,2,1,2];s.par=[1,2,1,2];break;
+    case 'losange':
+      var bb=R.pick([0.55,0.62,0.7]);
+      s.pts=[[-1,0],[0,bb],[1,0],[0,-bb]];s.ticks=[1,1,1,1];s.par=[1,2,1,2];break;
+    case 'trapeze':
+      var t0=R.pick([0.25,0.35,0.45]),t1=R.pick([1.05,1.15,1.3]),hh=R.pick([0.62,0.75]);
+      s.pts=[[0,0],[1.6,0],[t1,-hh],[t0,-hh]];s.ticks=[0,0,0,0];s.par=[1,0,1,0];break;
+    case 'trapeze-rect': s.pts=[[0,0],[1.6,0],[1.05,-0.8],[0,-0.8]];s.rights=[0,3];s.ticks=[0,0,0,0];s.par=[1,0,1,0];break;
+    case 'quad-quel': s.pts=[[0,0],[1.5,-0.25],[1.0,-1.0],[0.35,-0.75]];s.ticks=[0,0,0,0];s.par=[0,0,0,0];break;
+  }
+  return s;
+}
+function unit(x,y){var n=Math.sqrt(x*x+y*y)||1;return [x/n,y/n];}
+function f1(v){return Math.round(v*10)/10;}
+
+/* Dessin SVG d'une figure */
+function fig(kind,o){
+  o=o||{};var R=o.R||RND(7);
+  var sh=shape(kind,R,o.dims);
+  var codes=o.codes!==false;
+  var showT=o.ticks!==undefined?o.ticks:codes;
+  var showR=o.rights!==undefined?o.rights:codes;
+  var showP=o.par!==undefined?o.par:(codes&&(kind==='trapeze'||kind==='trapeze-rect'));
+  var W=o.w||240,H=o.h||190,M=o.m||32;
+  var th=(o.rot||0)*Math.PI/180,c=Math.cos(th),s=Math.sin(th);
+  var P=sh.pts.map(function(p){return [p[0]*c-p[1]*s,p[0]*s+p[1]*c];});
+  var minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+  P.forEach(function(p){minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1]);});
+  var bw=Math.max(maxx-minx,0.01),bh=Math.max(maxy-miny,0.01);
+  var k=Math.min((W-2*M)/bw,(H-2*M)/bh);
+  var ox=(W-bw*k)/2-minx*k,oy=(H-bh*k)/2-miny*k;
+  P=P.map(function(p){return [p[0]*k+ox,p[1]*k+oy];});
+  var n=P.length,G=[0,0];P.forEach(function(p){G[0]+=p[0]/n;G[1]+=p[1]/n;});
+  var out=['<svg class="fig" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img">'];
+  out.push('<polygon points="'+P.map(function(p){return f1(p[0])+','+f1(p[1]);}).join(' ')+'" fill="'+(o.fill||'#e3eefc')+'" stroke="#1d3557" stroke-width="2.5" stroke-linejoin="round"/>');
+  var COL={1:'#2a9d8f',2:'#f4a261'};
+  function side(i){var A=P[i],B=P[(i+1)%n];var u=unit(B[0]-A[0],B[1]-A[1]);return {A:A,B:B,u:u,nr:[-u[1],u[0]],M:[(A[0]+B[0])/2,(A[1]+B[1])/2]};}
+  if(showP){
+    var ref={};
+    for(var i=0;i<n;i++){var g=sh.par[i];if(!g)continue;var sd=side(i);var u=sd.u;
+      if(!ref[g])ref[g]=u;else if(u[0]*ref[g][0]+u[1]*ref[g][1]<0)u=[-u[0],-u[1]];
+      var nr=[-u[1],u[0]];
+      out.push('<line x1="'+f1(sd.A[0])+'" y1="'+f1(sd.A[1])+'" x2="'+f1(sd.B[0])+'" y2="'+f1(sd.B[1])+'" stroke="'+COL[g]+'" stroke-width="5" stroke-linecap="round"/>');
+      for(var j=0;j<g;j++){var off=(j-(g-1)/2)*8;var T=[sd.M[0]+u[0]*(off+4),sd.M[1]+u[1]*(off+4)];
+        var a1=[T[0]-u[0]*7+nr[0]*6,T[1]-u[1]*7+nr[1]*6],a2=[T[0]-u[0]*7-nr[0]*6,T[1]-u[1]*7-nr[1]*6];
+        out.push('<polyline points="'+f1(a1[0])+','+f1(a1[1])+' '+f1(T[0])+','+f1(T[1])+' '+f1(a2[0])+','+f1(a2[1])+'" fill="none" stroke="#1d3557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');}
+    }
+  }
+  if(showT){
+    for(var i2=0;i2<n;i2++){var t=sh.ticks[i2];if(!t)continue;var sd2=side(i2);
+      for(var j2=0;j2<t;j2++){var of2=(j2-(t-1)/2)*6;var Q=[sd2.M[0]+sd2.u[0]*of2,sd2.M[1]+sd2.u[1]*of2];
+        out.push('<line x1="'+f1(Q[0]-sd2.nr[0]*8)+'" y1="'+f1(Q[1]-sd2.nr[1]*8)+'" x2="'+f1(Q[0]+sd2.nr[0]*8)+'" y2="'+f1(Q[1]+sd2.nr[1]*8)+'" stroke="#d62828" stroke-width="2.4" stroke-linecap="round"/>');}
+    }
+  }
+  if(showR){
+    sh.rights.forEach(function(i){var V=P[i],A=P[(i-1+n)%n],B=P[(i+1)%n];var a=unit(A[0]-V[0],A[1]-V[1]),b=unit(B[0]-V[0],B[1]-V[1]);var z=13;
+      out.push('<polyline points="'+f1(V[0]+a[0]*z)+','+f1(V[1]+a[1]*z)+' '+f1(V[0]+a[0]*z+b[0]*z)+','+f1(V[1]+a[1]*z+b[1]*z)+' '+f1(V[0]+b[0]*z)+','+f1(V[1]+b[1]*z)+'" fill="none" stroke="#d62828" stroke-width="2.2"/>');});
+  }
+  if(o.sideLabels){
+    for(var key in o.sideLabels){var idx=+key;var sd3=side(idx);var w=unit(sd3.M[0]-G[0],sd3.M[1]-G[1]);
+      var txt=o.sideLabels[key];var isQ=txt==='?';
+      out.push('<text x="'+f1(sd3.M[0]+w[0]*17)+'" y="'+f1(sd3.M[1]+w[1]*17)+'" dy=".35em" text-anchor="middle" font-size="'+(isQ?20:15)+'" font-weight="700" fill="'+(isQ?'#d62828':'#1d3557')+'">'+txt+'</text>');}
+  }
+  if(o.labels){
+    o.labels.forEach(function(L,i){var V=P[i];var w=unit(V[0]-G[0],V[1]-G[1]);
+      out.push('<text x="'+f1(V[0]+w[0]*15)+'" y="'+f1(V[1]+w[1]*15)+'" dy=".35em" text-anchor="middle" font-size="17" font-weight="700" fill="#6a2c70">'+L+'</text>');});
+  }
+  out.push('</svg>');
+  return out.join('');
+}
+
+/* ---------- Constructeurs de questions ---------- */
+function qcm(R,q,svg,opts,expl,hint){var o=R.shuffle(opts);return {t:'qcm',q:q,svg:svg,opts:o,ans:o.indexOf(opts[0]),expl:expl,hint:hint||"Relis bien la question et regarde le codage."};}
+function vf(q,ok,expl,hint){return {t:'qcm',q:'Vrai ou faux ? '+q,opts:['Vrai','Faux'],ans:ok?0:1,expl:expl,hint:hint||"Pense à la leçon : qu'est-ce qui est TOUJOURS vrai pour cette figure ?"};}
+function num(q,svg,ans,unitTxt,expl,hint){return {t:'num',q:q,svg:svg,ans:ans,unit:unitTxt||'',expl:expl,hint:hint||"Regarde le codage ou relis les propriétés de la figure."};}
+function figq(R,q,kinds,fo,expl,hint){
+  var ks=R.shuffle(kinds);
+  var svgs=ks.map(function(k){var o={R:R,rot:('rot' in fo&&fo.rot===undefined)?rotBig(R):(fo.rot!==undefined?fo.rot:R.pick([0,10,-10,180])),w:200,h:160,m:22};for(var p in fo){if(p!=='rot')o[p]=fo[p];}return fig(k,o);});
+  return {t:'fig',q:q,opts:svgs,names:ks.map(function(k){return NAME[k];}),ans:ks.indexOf(kinds[0]),expl:expl,hint:hint||"Cherche le codage qui correspond au nom demandé."};
+}
+
+var NAME={'tri-rect':'triangle rectangle','tri-iso':'triangle isocèle','tri-eq':'triangle équilatéral','tri-rectiso':'triangle rectangle isocèle','tri-quel':'triangle quelconque','carre':'carré','rect':'rectangle','losange':'losange','trapeze':'trapèze','trapeze-rect':'trapèze rectangle','quad-quel':'quadrilatère quelconque'};
+var TRI=['tri-rect','tri-iso','tri-eq','tri-rectiso','tri-quel'];
+var TRI_OPTS={
+ 'tri-rect':['triangle rectangle','triangle isocèle','triangle équilatéral','triangle quelconque'],
+ 'tri-iso':['triangle isocèle','triangle rectangle','triangle équilatéral','triangle quelconque'],
+ 'tri-eq':['triangle équilatéral','triangle rectangle','triangle quelconque'],
+ 'tri-rectiso':['triangle rectangle isocèle','triangle équilatéral','triangle quelconque'],
+ 'tri-quel':['triangle quelconque','triangle rectangle','triangle isocèle','triangle équilatéral']};
+var TRI_WHY={
+ 'tri-rect':"Le petit carré montre 1 angle droit : c'est un triangle rectangle.",
+ 'tri-iso':"Les petits traits montrent 2 côtés de même longueur : c'est un triangle isocèle.",
+ 'tri-eq':"Les 3 côtés ont le même codage : ils ont la même longueur. C'est un triangle équilatéral.",
+ 'tri-rectiso':"Il y a 1 angle droit ET 2 côtés de même longueur : c'est un triangle rectangle isocèle.",
+ 'tri-quel':"Aucun angle droit, aucun côté de même longueur : c'est un triangle quelconque."};
+var QUAD_OPTS={
+ 'carre':['carré','trapèze','triangle équilatéral','quadrilatère quelconque'],
+ 'rect':['rectangle','carré','losange','trapèze'],
+ 'losange':['losange','carré','rectangle','trapèze'],
+ 'trapeze':['trapèze','rectangle','losange','carré'],
+ 'quad-quel':['quadrilatère quelconque','trapèze','losange','rectangle']};
+var QUAD_WHY={
+ 'carre':"4 angles droits et 4 côtés de même longueur : c'est un carré.",
+ 'rect':"4 angles droits, et les côtés opposés ont la même longueur (mais pas les 4) : c'est un rectangle.",
+ 'losange':"4 côtés de même longueur, sans angle droit : c'est un losange.",
+ 'trapeze':"2 côtés opposés sont parallèles (même couleur, petites flèches) : c'est un trapèze.",
+ 'quad-quel':"Aucun codage particulier : c'est un quadrilatère quelconque."};
+var TRI_CONFLICT={'tri-iso':['tri-eq','tri-rectiso'],'tri-rect':['tri-rectiso'],'tri-eq':[],'tri-rectiso':[]};
+var QUAD_DISTRACT={'carre':['rect','losange','trapeze','quad-quel'],'rect':['losange','trapeze','quad-quel'],'losange':['rect','trapeze','quad-quel'],'trapeze':['quad-quel','tri-iso','tri-rect']};
+function rotSmall(R){return R.pick([0,0,8,-8,180,90]);}
+function rotBig(R){return R.pick([25,40,45,60,120,135,200,225,300,315]);}
+var SIDE4=['[AB]','[BC]','[CD]','[DA]'];
+
+/* ---------- GM7 : triangles ---------- */
+var T7=[
+ {sk:"Nommer un triangle grâce au codage",lv:1,f:function(R){var k=R.pick(TRI);return qcm(R,"Quel est le nom de ce triangle ?",fig(k,{R:R,rot:rotSmall(R)}),TRI_OPTS[k],TRI_WHY[k],"Regarde le codage : les petits traits rouges (même longueur) et le petit carré (angle droit).");}},
+ {sk:"Retrouver un triangle parmi d'autres",lv:1,f:function(R){var t=R.pick(['tri-rect','tri-iso','tri-eq','tri-rectiso']);var pool=TRI.filter(function(k){return k!==t&&TRI_CONFLICT[t].indexOf(k)<0;});pool=R.shuffle(pool).slice(0,3);
+   return figq(R,"Touche le "+NAME[t]+".",[t].concat(pool),{},TRI_WHY[t]);}},
+ {sk:"Comprendre le codage (petits traits, petit carré)",lv:1,f:function(R){if(R.r()<0.5)return qcm(R,"Sur une figure, que veulent dire des petits traits identiques sur deux côtés ?",null,["Les deux côtés ont la même longueur","Les deux côtés sont parallèles","Les deux côtés forment un angle droit"],"Des petits traits identiques = des côtés de même longueur.","Relis l'encadré « Le codage » de la leçon.");
+   return qcm(R,"Dans le coin d'une figure, que veut dire un petit carré ?",null,["C'est un angle droit","Les côtés ont la même longueur","Les côtés sont parallèles"],"Le petit carré est le codage de l'angle droit.","Relis l'encadré « Le codage » de la leçon.");}},
+ {sk:"Reconnaître un triangle à partir d'une description",lv:2,f:function(R){var k=R.pick(TRI);var txt={'tri-eq':"J'ai 3 côtés de même longueur.",'tri-iso':"J'ai seulement 2 côtés de même longueur et je n'ai pas d'angle droit.",'tri-rect':"J'ai 1 angle droit et mes 3 côtés ont des longueurs différentes.",'tri-rectiso':"J'ai 1 angle droit et 2 côtés de même longueur.",'tri-quel':"Je n'ai pas d'angle droit et mes 3 côtés ont des longueurs différentes."}[k];
+   return qcm(R,"Devinette : « "+txt+" » Qui suis-je ?",null,TRI_OPTS[k],"Réponse : le "+TRI_OPTS[k][0]+". "+{'tri-eq':"Il a 3 côtés de même longueur.",'tri-iso':"Il a 2 côtés de même longueur.",'tri-rect':"Il a 1 angle droit.",'tri-rectiso':"Il a 1 angle droit et 2 côtés de même longueur.",'tri-quel':"Il n'a ni angle droit, ni côtés de même longueur."}[k],"Compte les côtés de même longueur et les angles droits.");}},
+ {sk:"Reconnaître un triangle à partir des longueurs et des angles",lv:2,f:function(R){var k=R.pick(['tri-eq','tri-iso','tri-rect','tri-rectiso']);var n=R.int(3,8),m=n+R.int(2,3);var st;
+   if(k==='tri-eq')st="Le triangle EFG a 3 côtés : EF = FG = GE = "+n+" cm.";
+   else if(k==='tri-iso')st="Le triangle ABC a : AB = AC = "+m+" cm et BC = "+n+" cm. Il n'a pas d'angle droit.";
+   else if(k==='tri-rect')st="Le triangle MNP a un angle droit en M. MN = 3 cm, MP = 4 cm et NP = 5 cm.";
+   else st="Le triangle RST a un angle droit en R et RS = RT = "+n+" cm.";
+   return qcm(R,st+" Quel est ce triangle ?",null,TRI_OPTS[k],"Réponse : le "+TRI_OPTS[k][0]+". "+{'tri-eq':"Ses 3 côtés ont la même longueur.",'tri-iso':"2 côtés ont la même longueur.",'tri-rect':"Il a 1 angle droit.",'tri-rectiso':"Il a 1 angle droit et 2 côtés de même longueur."}[k],"Compare les longueurs : combien sont égales ? Y a-t-il un angle droit ?");}},
+ {sk:"Trouver le sommet de l'angle droit ou le sommet principal",lv:2,f:function(R){var k=R.pick(['tri-rect','tri-iso']);var L=R.shuffle(['A','B','C']);var name='Le triangle '+L.slice().sort().join('');
+   var svg=fig(k,{R:R,rot:rotSmall(R),labels:L});var opts=['en '+L[0],'en '+L[1],'en '+L[2]];
+   if(k==='tri-rect')return qcm(R,name+" est rectangle. En quel sommet est l'angle droit ?",svg,opts,"Le petit carré est au sommet "+L[0]+" : le triangle est rectangle en "+L[0]+".","Cherche le petit carré.");
+   return qcm(R,name+" est isocèle. Quel est son sommet principal (le sommet entre les 2 côtés égaux) ?",svg,opts,"Les 2 côtés de même longueur partent du sommet "+L[0]+" : le triangle est isocèle en "+L[0]+".","Repère les 2 côtés avec les petits traits : où se rejoignent-ils ?");}},
+ {sk:"Reconnaître un triangle grâce à ses longueurs",lv:3,f:function(R){var k=R.pick(['tri-eq','tri-iso','tri-rect','tri-quel']);var o={R:R,rot:rotSmall(R),ticks:false,rights:false},expl;
+   if(k==='tri-eq'){var n=R.int(3,8);o.sideLabels={0:n+' cm',1:n+' cm',2:n+' cm'};expl="Les 3 côtés mesurent "+n+" cm : c'est un triangle équilatéral.";}
+   else if(k==='tri-iso'){var p=R.pick([[4,6],[3,5],[5,7],[8,5],[7,4]]);o.dims={base:p[0],leg:p[1]};o.sideLabels={0:p[1]+' cm',1:p[0]+' cm',2:p[1]+' cm'};expl="2 côtés mesurent "+p[1]+" cm : c'est un triangle isocèle.";}
+   else if(k==='tri-rect'){var q=R.pick([[4,3,5],[8,6,10]]);o.dims={ab:q[0],ac:q[1]};o.rights=true;o.sideLabels={0:q[0]+' cm',1:q[2]+' cm',2:q[1]+' cm'};expl="Il a un angle droit (petit carré) et 3 longueurs différentes : c'est un triangle rectangle.";}
+   else{var t=R.pick([[7,5,3],[8,5,4],[9,7,4]]);o.dims={ab:t[0],ac:t[1],bc:t[2]};o.sideLabels={0:t[0]+' cm',1:t[2]+' cm',2:t[1]+' cm'};expl="3 longueurs différentes et pas d'angle droit : c'est un triangle quelconque.";}
+   return qcm(R,"Lis les longueurs écrites sur le dessin. Quel est ce triangle ?",fig(k,o),TRI_OPTS[k],expl,"Compare les nombres : combien de côtés ont la même longueur ?");}},
+ {sk:"Reconnaître un triangle qui a tourné",lv:3,f:function(R){var t=R.pick(['tri-rect','tri-eq','tri-rectiso']);var pool=TRI.filter(function(k){return k!==t&&TRI_CONFLICT[t].indexOf(k)<0;});pool=R.shuffle(pool).slice(0,3);
+   return figq(R,"Les triangles ont tourné. Touche le "+NAME[t]+".",[t].concat(pool),{rot:undefined},TRI_WHY[t]+" Une figure qui tourne garde son nom.","Le codage tourne avec la figure.");}},
+ {sk:"Reconnaître un triangle qui a tourné",lv:3,f:function(R){var k=R.pick(TRI);return qcm(R,"Ce triangle a tourné. Quel est son nom ?",fig(k,{R:R,rot:rotBig(R)}),TRI_OPTS[k],TRI_WHY[k]+" Une figure qui tourne garde son nom.","Tourne ta tête ou ta tablette : le codage reste le même !");}}
+];
+
+/* ---------- GM8 : quadrilatères ---------- */
+var QK=['carre','rect','losange','trapeze','quad-quel'];
+var T8=[
+ {sk:"Nommer un quadrilatère grâce au codage",lv:1,f:function(R){var k=R.pick(QK);return qcm(R,"Quel est le nom de ce quadrilatère ?",fig(k,{R:R,rot:rotSmall(R)}),QUAD_OPTS[k],QUAD_WHY[k],"Regarde le codage : angles droits, côtés de même longueur, côtés parallèles.");}},
+ {sk:"Retrouver un quadrilatère parmi d'autres",lv:1,f:function(R){var t=R.pick(['carre','rect','losange']);var d=R.shuffle(QUAD_DISTRACT[t]).slice(0,3);return figq(R,"Touche le "+NAME[t]+".",[t].concat(d),{},QUAD_WHY[t]);}},
+ {sk:"Connaître le vocabulaire du quadrilatère",lv:1,f:function(R){if(R.r()<0.5)return qcm(R,"Comment s'appelle un polygone qui a 4 côtés ?",null,["un quadrilatère","un triangle","un pentagone"],"Un polygone à 4 côtés est un quadrilatère (« quadri » = 4).","« Quadri » veut dire 4.");
+   return qcm(R,"Combien de sommets a un quadrilatère ?",null,["4","3","5"],"Un quadrilatère a 4 côtés, 4 sommets et 4 angles.","Compte les coins d'un carré.");}},
+ {sk:"Reconnaître un quadrilatère à partir d'une description",lv:2,f:function(R){var k=R.pick(['carre','rect','losange','trapeze']);var txt={'carre':"J'ai 4 angles droits et 4 côtés de même longueur.",'rect':"J'ai 4 angles droits. Mes côtés opposés ont la même longueur, mais mes 4 côtés ne sont pas tous égaux.",'losange':"J'ai 4 côtés de même longueur, mais je n'ai pas d'angle droit.",'trapeze':"Je suis un quadrilatère. J'ai seulement 2 côtés opposés parallèles."}[k];
+   return qcm(R,"Devinette : « "+txt+" » Qui suis-je ?",null,QUAD_OPTS[k],QUAD_WHY[k],"Pense à la carte d'identité de chaque quadrilatère.");}},
+ {sk:"Reconnaître un quadrilatère à partir des longueurs et des angles",lv:2,f:function(R){var k=R.pick(['carre','rect','losange','trapeze']);var n=R.int(3,9),L=n+R.int(2,4);var st={'carre':"ABCD a 4 côtés de "+n+" cm et 4 angles droits.",'rect':"EFGH a 4 angles droits, EF = GH = "+L+" cm et FG = HE = "+n+" cm.",'losange':"IJKL a 4 côtés de "+n+" cm et n'a aucun angle droit.",'trapeze':"MNOP a seulement 2 côtés parallèles : [MN] et [OP]."}[k];
+   return qcm(R,st+" Quelle est cette figure ?",null,QUAD_OPTS[k],QUAD_WHY[k],"Regarde les longueurs, les angles droits et les côtés parallèles.");}},
+ {sk:"Reconnaître le trapèze",lv:2,f:function(R){return figq(R,"Touche le trapèze.",['trapeze','quad-quel','tri-iso','tri-rect'],{},"Le trapèze est le quadrilatère qui a 2 côtés opposés parallèles (même couleur).","Cherche le quadrilatère avec 2 côtés de la même couleur.");}},
+ {sk:"Reconnaître un quadrilatère grâce à ses longueurs",lv:3,f:function(R){var k=R.pick(['carre','rect','losange']);var o={R:R,rot:rotSmall(R),ticks:false,rights:false},n=R.int(3,9),expl;
+   if(k==='carre'){o.rights=true;o.sideLabels={0:n+' cm',1:n+' cm',2:n+' cm',3:n+' cm'};expl="4 angles droits et 4 côtés de "+n+" cm : c'est un carré.";}
+   else if(k==='rect'){var L=n+R.int(3,5);o.dims={L:L,l:n};o.rights=true;o.sideLabels={0:L+' cm',1:n+' cm',2:L+' cm',3:n+' cm'};expl="4 angles droits, côtés opposés égaux ("+L+" cm et "+n+" cm) : c'est un rectangle.";}
+   else{o.sideLabels={0:n+' cm',1:n+' cm',2:n+' cm',3:n+' cm'};expl="4 côtés de "+n+" cm, sans angle droit : c'est un losange.";}
+   return qcm(R,"Lis les longueurs et regarde les angles. Quel est ce quadrilatère ?",fig(k,o),QUAD_OPTS[k],expl,"Les 4 côtés sont-ils égaux ? Y a-t-il des angles droits ?");}},
+ {sk:"Reconnaître un quadrilatère qui a tourné",lv:3,f:function(R){var k=R.pick(['carre','carre','rect','losange','trapeze']);var rot=k==='carre'?R.pick([45,30,135]):rotBig(R);
+   return qcm(R,"Ce quadrilatère a tourné. Quel est son nom ?",fig(k,{R:R,rot:rot}),QUAD_OPTS[k],QUAD_WHY[k]+" Une figure qui tourne garde son nom.","Le codage ne change pas quand la figure tourne.");}},
+ {sk:"Savoir que le carré est un rectangle et un losange particulier",lv:3,f:function(R){var s=R.pick([["Le carré a 4 angles droits et 4 côtés égaux. Le carré est donc aussi…",["un rectangle particulier et un losange particulier","un triangle particulier","un trapèze sans côtés parallèles"],"Avec ses 4 angles droits, le carré est un rectangle particulier. Avec ses 4 côtés égaux, c'est un losange particulier."],["Un losange qui a 4 angles droits est…",["un carré","un trapèze","un triangle"],"4 côtés égaux et 4 angles droits : c'est un carré."],["Un rectangle qui a 4 côtés de même longueur est…",["un carré","un losange sans angle droit","un trapèze"],"4 angles droits et 4 côtés égaux : c'est un carré."]]);
+   return qcm(R,s[0],null,s[1],s[2],"Relis l'encadré « À retenir » de la leçon 2.");}}
+];
+
+/* ---------- GM9 : angles ---------- */
+var RA={'carre':4,'rect':4,'tri-rect':1,'trapeze-rect':2,'losange':0,'tri-eq':0,'tri-iso':0};
+var RA_WHY={'carre':"Le carré a 4 angles droits.",'rect':"Le rectangle a 4 angles droits.",'tri-rect':"Le triangle rectangle a 1 angle droit.",'trapeze-rect':"Ce trapèze (trapèze rectangle) a 2 angles droits.",'losange':"Ce losange n'a aucun angle droit : il n'y a pas de petit carré.",'tri-eq':"Le triangle équilatéral n'a aucun angle droit.",'tri-iso':"Ce triangle isocèle n'a aucun angle droit."};
+var T9=[
+ {sk:"Compter les angles droits d'une figure",lv:1,f:function(R){var k=R.pick(['carre','rect','tri-rect','trapeze-rect','losange','tri-eq']);return num("Combien d'angles droits a cette figure ?",fig(k,{R:R,rot:rotSmall(R)}),RA[k],'angle(s) droit(s)',RA_WHY[k],"Compte les petits carrés rouges.");}},
+ {sk:"Connaître les angles droits des figures",lv:1,f:function(R){var s=R.pick([["Un rectangle a 4 angles droits.",1,"Le rectangle a toujours 4 angles droits."],["Un carré a 4 angles droits.",1,"Le carré a toujours 4 angles droits."],["Un triangle rectangle a 1 angle droit.",1,"Le triangle rectangle a 1 angle droit."],["Un losange a toujours 4 angles droits.",0,"Un losange n'a pas forcément d'angle droit. Seul le losange qui est aussi un carré en a 4."],["Un triangle équilatéral a un angle droit.",0,"Le triangle équilatéral n'a pas d'angle droit."]]);return vf(s[0],s[1]===1,s[2]);}},
+ {sk:"Vérifier un angle droit avec l'équerre",lv:1,f:function(R){return qcm(R,"Quel instrument utilise-t-on pour vérifier qu'un angle est droit ?",null,["l'équerre","le compas","la règle graduée"],"On vérifie un angle droit avec l'équerre : on place son coin sur le sommet.","C'est l'instrument qui a lui-même un angle droit.");}},
+ {sk:"Savoir quelles figures ont 4 angles droits",lv:2,f:function(R){return qcm(R,"Quelles figures ont toujours 4 angles droits ?",null,["le carré et le rectangle","le losange et le carré","le trapèze et le rectangle","le losange et le trapèze"],"Le carré et le rectangle ont toujours 4 angles droits.","Relis le tableau de la leçon 3.");}},
+ {sk:"Reconnaître une figure grâce à ses angles droits",lv:2,f:function(R){var k=R.pick(['rect','carre','tri-rect']);var txt={'rect':["Je suis un quadrilatère. J'ai 4 angles droits, mais mes côtés ne sont pas tous de la même longueur.",['rectangle','carré','losange','trapèze']],'carre':["Je suis un quadrilatère. J'ai 4 angles droits et 4 côtés de même longueur.",['carré','losange','trapèze','triangle rectangle']],'tri-rect':["J'ai 3 côtés et 1 angle droit. Mes côtés ont des longueurs différentes.",['triangle rectangle','triangle équilatéral','rectangle','losange']]}[k];
+   return qcm(R,"Devinette : « "+txt[0]+" » Qui suis-je ?",null,txt[1],"La réponse est : "+txt[1][0]+".","Compte les angles droits et les côtés.");}},
+ {sk:"Repérer une figure sans angle droit",lv:2,f:function(R){var t=R.pick(['losange','tri-eq','tri-iso']);return figq(R,"Touche la figure qui n'a aucun angle droit.",[t,'carre','rect','tri-rect'],{},"La figure sans petit carré n'a pas d'angle droit : c'est le "+NAME[t]+".","Cherche la seule figure sans petit carré rouge.");}},
+ {sk:"Trouver les angles droits d'une figure nommée",lv:3,f:function(R){if(R.r()<0.5){var L=['A','B','C','D'];return qcm(R,"ABCD est un rectangle. Quels angles sont droits ?",fig('rect',{R:R,rot:rotSmall(R),labels:L,ticks:false}),["les 4 angles (en A, B, C et D)","seulement les angles en A et en C","seulement l'angle en A","aucun angle"],"Un rectangle a toujours 4 angles droits.","Combien d'angles droits a un rectangle ?");}
+   var Lt=R.shuffle(['E','F','G']);return qcm(R,"Le triangle "+Lt.slice().sort().join('')+" est rectangle. Où est l'angle droit ?",fig('tri-rect',{R:R,rot:rotSmall(R),labels:Lt}),['en '+Lt[0],'en '+Lt[1],'en '+Lt[2]],"Le petit carré est au sommet "+Lt[0]+".","Cherche le petit carré.");}},
+ {sk:"Raisonner sur les angles droits",lv:3,f:function(R){if(R.r()<0.5)return qcm(R,"Un triangle peut-il avoir 2 angles droits ?",null,["Non, jamais","Oui, toujours","Oui, s'il est isocèle"],"Non : avec 2 angles droits, deux côtés seraient parallèles et ne se rejoindraient jamais. Un triangle a au maximum 1 angle droit.","Essaie de le dessiner : les côtés se rejoignent-ils ?");
+   return qcm(R,"Un rectangle peut-il avoir seulement 3 angles droits ?",null,["Non : un rectangle a toujours 4 angles droits","Oui, s'il est très allongé","Oui, s'il a tourné"],"Un rectangle a toujours 4 angles droits, qu'il soit allongé ou qu'il ait tourné.","Relis le tableau de la leçon 3.");}},
+ {sk:"Compter les angles droits d'une figure qui a tourné",lv:3,f:function(R){var k=R.pick(['carre','rect','tri-rect','trapeze-rect']);return num("Cette figure a tourné. Combien d'angles droits a-t-elle ?",fig(k,{R:R,rot:rotBig(R)}),RA[k],'angle(s) droit(s)',RA_WHY[k],"Compte les petits carrés : ils tournent avec la figure.");}}
+];
+
+/* ---------- GM10 : longueurs ---------- */
+var T10=[
+ {sk:"Connaître le nombre de côtés égaux",lv:1,f:function(R){var s=R.pick([["un carré",4],["un losange",4],["un triangle équilatéral",3],["un triangle isocèle",2]]);return num("Combien de côtés de même longueur a "+s[0]+" ?",null,s[1],'côté(s)',"Réponse : "+s[1]+" côtés de même longueur pour "+s[0]+".","Relis le tableau de la leçon 4.");}},
+ {sk:"Connaître les longueurs des côtés des figures",lv:1,f:function(R){var s=R.pick([["Un losange a 4 côtés de même longueur.",1,"Le losange a 4 côtés de même longueur."],["Dans un rectangle, les côtés opposés ont la même longueur.",1,"Dans un rectangle, les côtés opposés sont égaux deux à deux."],["Un triangle isocèle a 3 côtés de même longueur.",0,"Le triangle isocèle a 2 côtés de même longueur. Avec 3, c'est le triangle équilatéral."],["Un carré a 4 côtés de même longueur.",1,"Le carré a 4 côtés de même longueur."],["Dans un rectangle, les 4 côtés ont toujours la même longueur.",0,"Dans un rectangle, seuls les côtés opposés ont la même longueur."]]);return vf(s[0],s[1]===1,s[2]);}},
+ {sk:"Trouver la longueur d'un côté (carré, losange, équilatéral)",lv:1,f:function(R){var k=R.pick(['carre','losange','tri-eq']);var sides=k==='tri-eq'?['[AB]','[BC]','[CA]']:SIDE4;var L=k==='tri-eq'?['A','B','C']:['A','B','C','D'];var n=R.int(3,9);var tg=R.int(1,sides.length-1);var sl={0:n+' cm'};sl[tg]='?';
+   return num("Cette figure est un "+NAME[k]+". Combien mesure le côté "+sides[tg]+" ?",fig(k,{R:R,rot:rotSmall(R),labels:L,sideLabels:sl}),n,'cm',"Dans un "+NAME[k]+", tous les côtés ont la même longueur : "+sides[tg]+" = "+n+" cm.","Les petits traits montrent les côtés de même longueur.");}},
+ {sk:"Trouver la longueur d'un côté du rectangle",lv:2,f:function(R){var l=R.int(2,6),L=l+R.int(3,5);var tg=R.pick([2,3]);var sl={0:L+' cm',1:l+' cm'};sl[tg]='?';
+   return num("ABCD est un rectangle. Combien mesure le côté "+SIDE4[tg]+" ?",fig('rect',{R:R,rot:rotSmall(R),labels:['A','B','C','D'],sideLabels:sl,dims:{L:L,l:l}}),tg===2?L:l,'cm',SIDE4[tg]+" est opposé à "+(tg===2?'[AB]':'[BC]')+" : ils ont la même longueur, donc "+SIDE4[tg]+" = "+(tg===2?L:l)+" cm.","Cherche le côté opposé : il a le même codage.");}},
+ {sk:"Trouver la longueur d'un côté du triangle isocèle",lv:2,f:function(R){var p=R.pick([[4,6],[3,5],[5,7],[8,5],[7,4]]);var L=R.shuffle(['A','B','C']);
+   return num("Le triangle "+L.slice().sort().join('')+" est isocèle en "+L[0]+". Combien mesure le côté ["+L[0]+L[2]+"] ?",fig('tri-iso',{R:R,rot:rotSmall(R),labels:L,dims:{base:p[0],leg:p[1]},sideLabels:{0:p[1]+' cm',1:p[0]+' cm',2:'?'}}),p[1],'cm',"Isocèle en "+L[0]+" : les 2 côtés qui partent de "+L[0]+" sont égaux. ["+L[0]+L[2]+"] = ["+L[0]+L[1]+"] = "+p[1]+" cm.","Les petits traits montrent les 2 côtés égaux.");}},
+ {sk:"Calculer une longueur sans dessin",lv:2,f:function(R){var s=R.pick([["Le losange EFGH a un côté de 7 cm. Combien mesure [GH] ?",7,"Dans un losange, les 4 côtés ont la même longueur."],["Le carré IJKL a un côté de 9 cm. Combien mesure [KL] ?",9,"Dans un carré, les 4 côtés ont la même longueur."],["Le rectangle MNOP a MN = 8 cm et NO = 3 cm. Combien mesure [OP] ?",8,"[OP] est opposé à [MN] : ils ont la même longueur."],["Le rectangle RSTU a RS = 10 cm et ST = 4 cm. Combien mesure [UR] ?",4,"[UR] est opposé à [ST] : ils ont la même longueur."],["Le triangle équilatéral XYZ a XY = 6 cm. Combien mesure [YZ] ?",6,"Dans un triangle équilatéral, les 3 côtés ont la même longueur."]]);
+   return num(s[0],null,s[1],'cm',s[2]+" Réponse : "+s[1]+" cm.","Fais un petit dessin à main levée et code-le.");}},
+ {sk:"Utiliser les côtés égaux d'une figure qui a tourné",lv:3,f:function(R){var k=R.pick(['losange','carre']);var n=R.int(3,9);var L=k==='losange'?['E','F','G','H']:['A','B','C','D'];var nm=L.join('');
+   return qcm(R,nm+" est un "+NAME[k]+" qui a tourné. ["+L[0]+L[1]+"] = "+n+" cm. Quels autres côtés mesurent "+n+" cm ?",fig(k,{R:R,rot:rotBig(R),labels:L,sideLabels:{0:n+' cm'}}),["["+L[1]+L[2]+"], ["+L[2]+L[3]+"] et ["+L[3]+L[0]+"]","seulement ["+L[2]+L[3]+"]","seulement ["+L[1]+L[2]+"]"],"Dans un "+NAME[k]+", les 4 côtés ont la même longueur : ils mesurent tous "+n+" cm.","Combien de côtés égaux a un "+NAME[k]+" ?");}},
+ {sk:"Savoir quelles figures ont 4 côtés égaux",lv:3,f:function(R){return qcm(R,"Quelles figures ont toujours 4 côtés de même longueur ?",null,["le carré et le losange","le rectangle et le carré","le trapèze et le losange","le rectangle et le losange"],"Le carré et le losange ont 4 côtés de même longueur. Le rectangle a seulement ses côtés opposés égaux.","Relis le tableau de la leçon 4.");}},
+ {sk:"Retrouver les côtés opposés égaux du rectangle",lv:3,f:function(R){var s=R.int(0,3);var opp=(s+2)%4;var others=[0,1,2,3].filter(function(i){return i!==s;}).map(function(i){return SIDE4[i];});var opts=[SIDE4[opp]].concat(others.filter(function(x){return x!==SIDE4[opp];}));
+   return qcm(R,"ABCD est un rectangle. Quel côté a la même longueur que "+SIDE4[s]+" ?",fig('rect',{R:R,rot:rotBig(R),labels:['A','B','C','D']}),opts,"Dans un rectangle, les côtés opposés ont la même longueur : "+SIDE4[s]+" et "+SIDE4[opp]+".","Cherche le côté opposé, avec le même nombre de petits traits.");}}
+];
+
+/* ---------- GM11 : parallélisme ---------- */
+var PA={'carre':2,'rect':2,'losange':2,'trapeze':1,'tri-rect':0,'tri-eq':0};
+var PA_WHY={'carre':"Le carré a 2 paires de côtés parallèles.",'rect':"Le rectangle a 2 paires de côtés parallèles.",'losange':"Le losange a 2 paires de côtés parallèles.",'trapeze':"Le trapèze a 1 paire de côtés parallèles.",'tri-rect':"Un triangle n'a aucun côté parallèle à un autre.",'tri-eq':"Un triangle n'a aucun côté parallèle à un autre."};
+var T11=[
+ {sk:"Compter les paires de côtés parallèles",lv:1,f:function(R){var k=R.pick(['carre','rect','losange','trapeze','tri-rect']);return num("Les côtés parallèles ont la même couleur. Combien de paires de côtés parallèles a cette figure ?",fig(k,{R:R,rot:rotSmall(R),ticks:false,rights:false,par:true}),PA[k],'paire(s)',PA_WHY[k],"Compte les couleurs : une couleur = une paire de côtés parallèles.");}},
+ {sk:"Connaître les côtés parallèles des figures",lv:1,f:function(R){var s=R.pick([["Les côtés opposés d'un carré sont parallèles.",1,"Dans un carré, les côtés opposés sont parallèles."],["Un trapèze a 2 côtés opposés parallèles.",1,"C'est la propriété du trapèze."],["Un triangle a 2 côtés parallèles.",0,"Les 3 côtés d'un triangle se rejoignent : aucun n'est parallèle à un autre."],["Les côtés opposés d'un rectangle sont parallèles.",1,"Dans un rectangle, les côtés opposés sont parallèles."],["Les côtés opposés d'un losange ne sont jamais parallèles.",0,"Dans un losange, les côtés opposés sont parallèles."]]);return vf(s[0],s[1]===1,s[2]);}},
+ {sk:"Savoir ce que sont des droites parallèles",lv:1,f:function(R){return qcm(R,"Deux droites parallèles…",null,["ne se coupent jamais","se coupent en formant un angle droit","se coupent toujours"],"Deux droites parallèles ne se coupent jamais : l'écart entre elles reste le même. (Celles qui se coupent en formant un angle droit sont perpendiculaires.)","Pense aux rails d'un train.");}},
+ {sk:"Trouver le côté parallèle à un côté donné",lv:2,f:function(R){var k=R.pick(['carre','rect','losange']);var s=R.int(0,3),opp=(s+2)%4;var opts=[SIDE4[opp]].concat([0,1,2,3].filter(function(i){return i!==s&&i!==opp;}).map(function(i){return SIDE4[i];}));
+   return qcm(R,"ABCD est un "+NAME[k]+". Quel côté est parallèle à "+SIDE4[s]+" ?",fig(k,{R:R,rot:rotSmall(R),labels:['A','B','C','D'],par:false}),opts,"Dans un "+NAME[k]+", les côtés opposés sont parallèles : "+SIDE4[s]+" et "+SIDE4[opp]+".","Cherche le côté d'en face (le côté opposé).");}},
+ {sk:"Reconnaître une figure grâce à ses côtés parallèles",lv:2,f:function(R){var k=R.pick(['trapeze','losange','rect']);var txt={'trapeze':["Je suis un quadrilatère. J'ai seulement 1 paire de côtés parallèles.",['trapèze','rectangle','losange','carré']],'losange':["J'ai 2 paires de côtés parallèles et 4 côtés de même longueur, mais pas d'angle droit.",['losange','carré','rectangle','trapèze']],'rect':["J'ai 2 paires de côtés parallèles et 4 angles droits. Mes 4 côtés ne sont pas tous égaux.",['rectangle','carré','losange','trapèze']]}[k];
+   return qcm(R,"Devinette : « "+txt[0]+" » Qui suis-je ?",null,txt[1],"La réponse est : "+txt[1][0]+".","Pense à la carte d'identité des quadrilatères.");}},
+ {sk:"Trouver les côtés parallèles du trapèze",lv:2,f:function(R){var L=['A','B','C','D'];return qcm(R,"ABCD est un trapèze. Les côtés de même couleur sont parallèles. Quel côté est parallèle à [AB] ?",fig('trapeze',{R:R,rot:rotSmall(R),labels:L}),['[CD]','[BC]','[DA]'],"[AB] et [CD] ont la même couleur : ils sont parallèles.","Cherche le côté de la même couleur que [AB].");}},
+ {sk:"Savoir quelles figures ont 2 paires de côtés parallèles",lv:3,f:function(R){return qcm(R,"Quelles figures ont 2 paires de côtés parallèles ?",null,["le carré, le rectangle et le losange","seulement le carré","le trapèze et le losange","le triangle et le carré"],"Le carré, le rectangle et le losange ont 2 paires de côtés parallèles. Le trapèze n'en a qu'une seule.","Relis le tableau de la leçon 5.");}},
+ {sk:"Repérer une figure sans côtés parallèles",lv:3,f:function(R){return figq(R,"Touche la figure qui n'a aucun côté parallèle à un autre.",['quad-quel','carre','rect','losange'],{codes:false,rot:R.pick([0,10,-10])},"Dans le quadrilatère quelconque, si on prolonge les côtés opposés, ils finissent par se couper : ils ne sont pas parallèles.","Prolonge les côtés dans ta tête : se rejoindraient-ils ?");}},
+ {sk:"Trouver le côté parallèle sans dessin",lv:3,f:function(R){var s=R.pick([["Dans le carré ABCD, [AB] est parallèle à [CD]. À quel côté [BC] est-il parallèle ?",['[DA]','[AB]','[CD]'],"[BC] et [DA] sont opposés : ils sont parallèles."],["Dans le rectangle EFGH, à quel côté [EF] est-il parallèle ?",['[GH]','[FG]','[HE]'],"[EF] et [GH] sont opposés : ils sont parallèles."],["Dans le losange IJKL, à quel côté [JK] est-il parallèle ?",['[LI]','[IJ]','[KL]'],"[JK] et [LI] sont opposés : ils sont parallèles."]]);
+   return qcm(R,s[0],null,s[1],s[2],"Fais un dessin à main levée : le côté parallèle est le côté opposé.");}}
+];
+
+/* ---------- Leçons ---------- */
+function F(k,o){o=o||{};o.R=RND(o.seed||3);o.w=o.w||220;o.h=o.h||170;o.m=o.m||26;return fig(k,o);}
+function fcard(svg,title,txt){return '<div class="fcard">'+svg+'<span class="ft">'+title+'</span><span>'+txt+'</span></div>';}
+var CODE_LEGEND='<div class="legend"><div><svg width="44" height="24"><line x1="4" y1="12" x2="40" y2="12" stroke="#1d3557" stroke-width="2.5"/><line x1="19" y1="4" x2="19" y2="20" stroke="#d62828" stroke-width="2.4"/><line x1="25" y1="4" x2="25" y2="20" stroke="#d62828" stroke-width="2.4"/></svg> mêmes petits traits = <b>même longueur</b></div><div><svg width="34" height="30"><polyline points="4,4 4,26 30,26" fill="none" stroke="#1d3557" stroke-width="2.5"/><polyline points="4,14 14,14 14,26" fill="none" stroke="#d62828" stroke-width="2.2"/></svg> petit carré = <b>angle droit</b></div><div><svg width="44" height="30"><line x1="4" y1="8" x2="40" y2="8" stroke="#2a9d8f" stroke-width="5"/><line x1="4" y1="24" x2="40" y2="24" stroke="#2a9d8f" stroke-width="5"/></svg> même couleur (petites flèches) = <b>côtés parallèles</b></div></div>';
+
+var LESSONS=[
+function(){return '<div class="card"><h2>📖 Leçon 1 – Les triangles particuliers</h2>'+
+ '<p>Un <b>triangle</b> est un polygone qui a <b>3 côtés</b>, <b>3 sommets</b> et <b>3 angles</b>. On le nomme avec ses 3 sommets : le triangle ABC.</p>'+
+ '<div class="box key"><b>Le codage</b> : sur une figure, des signes donnent des informations.'+CODE_LEGEND+'</div>'+
+ '<h3>Les triangles à connaître</h3><div class="grid">'+
+ fcard(F('tri-rect',{labels:['A','B','C']}),'Triangle rectangle','Il a <b>1 angle droit</b>.<br>Ici, il est rectangle en A.')+
+ fcard(F('tri-iso',{labels:['A','B','C'],seed:5}),'Triangle isocèle','Il a <b>2 côtés de même longueur</b>.<br>Ici, il est isocèle en A : A est le sommet principal.')+
+ fcard(F('tri-eq'),'Triangle équilatéral','Il a <b>3 côtés de même longueur</b>.')+
+ fcard(F('tri-rectiso'),'Triangle rectangle isocèle','Il a <b>1 angle droit</b> ET <b>2 côtés de même longueur</b>.')+
+ fcard(F('tri-quel',{seed:9}),'Triangle quelconque','Il n\'a <b>ni angle droit, ni côtés de même longueur</b>.')+
+ '</div><div class="box tip">🔎 <b>Pour vérifier</b> : je mesure les côtés avec la <b>règle</b> (ou je compare avec le <b>compas</b>) et je vérifie l\'angle droit avec l\'<b>équerre</b>.<br>🔄 Une figure qui <b>tourne</b> garde son nom.</div></div>';},
+function(){return '<div class="card"><h2>📖 Leçon 2 – Les quadrilatères particuliers</h2>'+
+ '<p>Un <b>quadrilatère</b> est un polygone qui a <b>4 côtés</b>, <b>4 sommets</b> et <b>4 angles</b>. On le nomme en tournant autour : le quadrilatère ABCD.</p>'+
+ '<div class="box key"><b>Rappel du codage</b>'+CODE_LEGEND+'</div><div class="grid">'+
+ fcard(F('carre',{labels:['A','B','C','D']}),'Carré','<b>4 angles droits</b> et <b>4 côtés de même longueur</b>.')+
+ fcard(F('rect',{seed:4}),'Rectangle','<b>4 angles droits</b>. Les <b>côtés opposés</b> ont la même longueur.')+
+ fcard(F('losange',{seed:6}),'Losange','<b>4 côtés de même longueur</b>.')+
+ fcard(F('trapeze',{seed:8}),'Trapèze','<b>2 côtés opposés parallèles</b>.')+
+ fcard(F('quad-quel'),'Quadrilatère quelconque','Aucune propriété particulière.')+
+ fcard(F('carre',{rot:45}),'Un carré « sur la pointe »','C\'est toujours un <b>carré</b> : le codage n\'a pas changé.')+
+ '</div><div class="box key">⭐ <b>À retenir</b> : le <b>carré</b> est un <b>rectangle particulier</b> (il a 4 angles droits) et aussi un <b>losange particulier</b> (il a 4 côtés égaux).</div></div>';},
+function(){return '<div class="card"><h2>📖 Leçon 3 – Les angles des polygones</h2>'+
+ '<p>Un <b>angle droit</b> se repère avec le <b>petit carré</b> et se vérifie avec l\'<b>équerre</b> : je place le coin de l\'équerre sur le sommet.</p>'+
+ '<table><tr><th>Figure</th><th>Nombre d\'angles droits</th></tr>'+
+ '<tr><td>Triangle rectangle</td><td><b>1</b></td></tr><tr><td>Carré</td><td><b>4</b></td></tr><tr><td>Rectangle</td><td><b>4</b></td></tr>'+
+ '<tr><td>Losange</td><td>pas d\'angle droit (sauf s\'il est aussi un carré)</td></tr><tr><td>Trapèze</td><td>pas d\'angle droit, ou <b>2</b> pour le trapèze rectangle</td></tr><tr><td>Triangle équilatéral</td><td>aucun</td></tr></table>'+
+ '<div class="grid">'+fcard(F('rect',{seed:4}),'Rectangle','4 angles droits')+fcard(F('tri-rect'),'Triangle rectangle','1 angle droit')+fcard(F('trapeze-rect'),'Trapèze rectangle','2 angles droits')+fcard(F('losange',{seed:6}),'Losange','aucun angle droit')+'</div>'+
+ '<div class="box key">⭐ <b>À retenir</b> : un triangle a <b>au maximum 1 angle droit</b>. Le carré et le rectangle ont <b>toujours 4 angles droits</b>.</div></div>';},
+function(){return '<div class="card"><h2>📖 Leçon 4 – Les longueurs des côtés</h2>'+
+ '<p>Les côtés de même longueur sont codés avec les <b>mêmes petits traits</b>. Je les vérifie avec la <b>règle</b> ou le <b>compas</b>.</p>'+
+ '<table><tr><th>Figure</th><th>Côtés de même longueur</th></tr>'+
+ '<tr><td>Triangle isocèle</td><td><b>2</b> côtés égaux</td></tr><tr><td>Triangle équilatéral</td><td><b>3</b> côtés égaux</td></tr><tr><td>Carré</td><td><b>4</b> côtés égaux</td></tr><tr><td>Losange</td><td><b>4</b> côtés égaux</td></tr><tr><td>Rectangle</td><td>les <b>côtés opposés</b> sont égaux (2 par 2)</td></tr></table>'+
+ '<div class="grid">'+fcard(F('rect',{seed:4,labels:['A','B','C','D'],sideLabels:{0:'6 cm',1:'3 cm'},dims:{L:6,l:3}}),'Exemple','ABCD est un rectangle avec AB = 6 cm et BC = 3 cm.<br>Donc <b>CD = 6 cm</b> et <b>DA = 3 cm</b>.')+
+ fcard(F('losange',{seed:6,labels:['E','F','G','H'],sideLabels:{0:'5 cm'}}),'Exemple','EFGH est un losange avec EF = 5 cm.<br>Donc <b>FG = GH = HE = 5 cm</b>.')+'</div>'+
+ '<div class="box key">⭐ <b>À retenir</b> : le <b>carré</b> et le <b>losange</b> ont 4 côtés de même longueur. Le <b>rectangle</b> a ses côtés opposés de même longueur.</div></div>';},
+function(){return '<div class="card"><h2>📖 Leçon 5 – Le parallélisme dans les polygones</h2>'+
+ '<p>Deux droites <b>parallèles</b> ne se coupent <b>jamais</b> : l\'écart entre elles reste toujours le même (comme les rails d\'un train). Sur les figures, les côtés parallèles ont la <b>même couleur</b> et de <b>petites flèches</b>.</p>'+
+ '<p>Dans un quadrilatère ABCD, les <b>côtés opposés</b> sont [AB] et [CD], puis [BC] et [DA].</p>'+
+ '<div class="grid">'+fcard(F('carre',{codes:false,par:true}),'Carré','2 paires de côtés parallèles')+fcard(F('rect',{seed:4,codes:false,par:true}),'Rectangle','2 paires de côtés parallèles')+fcard(F('losange',{seed:6,codes:false,par:true}),'Losange','2 paires de côtés parallèles')+fcard(F('trapeze',{seed:8,codes:false,par:true}),'Trapèze','1 paire de côtés parallèles')+fcard(F('tri-iso',{seed:5,codes:false}),'Triangle','aucun côté parallèle')+'</div>'+
+ '<div class="box tip">🔎 <b>Pour vérifier</b> : avec la règle et l\'équerre, comme pour tracer des droites parallèles.</div>'+
+ '<h3>⭐ La carte d\'identité des polygones (bilan)</h3><table><tr><th>Figure</th><th>Angles droits</th><th>Côtés de même longueur</th><th>Côtés parallèles</th></tr>'+
+ '<tr><td>Triangle rectangle</td><td>1</td><td>–</td><td>aucun</td></tr><tr><td>Triangle isocèle</td><td>–</td><td>2</td><td>aucun</td></tr><tr><td>Triangle équilatéral</td><td>aucun</td><td>3</td><td>aucun</td></tr>'+
+ '<tr><td>Carré</td><td>4</td><td>4</td><td>2 paires</td></tr><tr><td>Rectangle</td><td>4</td><td>opposés égaux</td><td>2 paires</td></tr><tr><td>Losange</td><td>–</td><td>4</td><td>2 paires</td></tr><tr><td>Trapèze</td><td>0 ou 2</td><td>–</td><td>1 paire</td></tr></table></div>';}
+];
+
+/* ---------- Territoires ---------- */
+var TABS=[
+ {icon:'🔺',title:'Triangles',land:'La Vallée des Triangles',code:'GM7',txt:"Je sais reconnaître et nommer les triangles particuliers (triangle rectangle, isocèle, équilatéral).",reinv:"Je m'appuie sur : GM1 – les codes de la géométrie (petits traits, petit carré).",T:T7},
+ {icon:'🟦',title:'Quadrilatères',land:'La Cité des Quadrilatères',code:'GM8',txt:"Je sais reconnaître et nommer les quadrilatères particuliers (carré, rectangle, losange, trapèze).",reinv:"Je m'appuie sur : GM1 – les codes de la géométrie ; GM7 – les triangles particuliers.",T:T8},
+ {icon:'📐',title:'Les angles',land:'La Tour des Angles droits',code:'GM9',txt:"Je connais les propriétés des angles des polygones usuels (ex. : un rectangle a 4 angles droits).",reinv:"Je m'appuie sur : GM3 – les droites perpendiculaires (angle droit) ; GM7 et GM8 – nommer les polygones.",T:T9},
+ {icon:'📏',title:'Les longueurs',land:'Le Pont des Longueurs',code:'GM10',txt:"Je connais les propriétés d'égalité de longueurs des polygones usuels (ex. : le losange a 4 côtés égaux).",reinv:"Je m'appuie sur : GM1 – le codage des longueurs ; GM7 et GM8 – nommer les polygones.",T:T10},
+ {icon:'🛤️',title:'Le parallélisme',land:'La Gare des Parallèles',code:'GM11',txt:"Je connais les propriétés de parallélisme des polygones usuels (ex. : les côtés opposés d'un carré sont parallèles).",reinv:"Je m'appuie sur : GM5 – les droites parallèles ; GM8 à GM10 – les propriétés des quadrilatères.",T:T11}
+];
+var CH=5,MAP=-1;
+
+/* ---------- Stockage (sur cet appareil) ---------- */
+function load(k,d){try{var v=localStorage.getItem('polygonia_'+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem('polygonia_'+k,JSON.stringify(v));}catch(e){}}
+function push(k,v){var a=load(k,[]);a.push(v);if(a.length>12)a=a.slice(a.length-12);save(k,a);}
+function hasBadge(t){return load('badge_'+t,0)===1;}
+
+/* ---------- Génération ---------- */
+function tag(tpl,R,t){var q=tpl.f(R);q.sk=tpl.sk;q.c=t;return q;}
+function makeTrain(t,lv){var R=RND(Math.floor(Math.random()*1e9));var pool=TABS[t].T.filter(function(x){return x.lv===lv;});var out=[],bag=[];
+  for(var i=0;i<4;i++){if(!bag.length)bag=R.shuffle(pool);out.push(tag(bag.pop(),R,t));}return out;}
+function makeSelf(t){var R=RND(Math.floor(Math.random()*1e9));var out=[];
+  [1,2,3].forEach(function(lv){R.shuffle(TABS[t].T.filter(function(x){return x.lv===lv;})).forEach(function(tp){out.push(tag(tp,R,t));});});return out;}
+function makeChallenge(){var R=RND(Math.floor(Math.random()*1e9));var out=[];
+  TABS.forEach(function(tb,t){[1,2,3].forEach(function(lv){out.push(tag(R.pick(tb.T.filter(function(x){return x.lv===lv;})),R,t));});});return R.shuffle(out);}
+
+/* ---------- Graphique en barres ---------- */
+function barChart(data,o){
+  if(!data.length)return '<p class="small">'+o.empty+'</p>';
+  var W=560,H=170,L=48,B=30,T=14,n=data.length,slot=(W-L-8)/Math.max(n,6),bw=Math.min(34,slot*0.62);
+  var y=function(v){return T+(H-T-B)*(1-v/o.max);};
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+o.title+'">';
+  o.ticks.forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e3e8f0" stroke-width="1"/><text x="'+(L-6)+'" y="'+y(v)+'" dy=".35em" text-anchor="end" font-size="12" fill="#5b6780">'+o.fmt(v)+'</text>';});
+  if(o.goal!==undefined)s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+y(o.goal)+'" y2="'+y(o.goal)+'" stroke="#e76f51" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+(W-6)+'" y="'+(y(o.goal)-6)+'" text-anchor="end" font-size="12" font-weight="700" fill="#b04a2f">'+o.goalLab+'</text>';
+  data.forEach(function(d,i){var x=L+slot*i+(slot-bw)/2,top=y(d.v),base=y(0),h=base-top,r=Math.min(4,h);
+    if(h>0.5)s+='<path d="M'+x+','+base+' V'+(top+r)+' Q'+x+','+top+' '+(x+r)+','+top+' H'+(x+bw-r)+' Q'+(x+bw)+','+top+' '+(x+bw)+','+(top+r)+' V'+base+' Z" fill="'+(i===n-1?'#1d6fa5':'#8fbfdf')+'"><title>'+d.tip+'</title></path>';
+    else s+='<rect x="'+x+'" y="'+(base-2)+'" width="'+bw+'" height="2" fill="#8fbfdf"><title>'+d.tip+'</title></rect>';
+    s+='<rect x="'+(L+slot*i)+'" y="'+T+'" width="'+slot+'" height="'+(H-T-B)+'" fill="transparent"><title>'+d.tip+'</title></rect>';
+    s+='<text x="'+(x+bw/2)+'" y="'+(H-B+15)+'" text-anchor="middle" font-size="12" fill="#5b6780">'+d.lab+'</text>';
+    if(i===n-1)s+='<text x="'+(x+bw/2)+'" y="'+(top-5)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#1d2a44">'+o.fmt(d.v)+'</text>';});
+  s+='<line x1="'+L+'" x2="'+(W-4)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#9aa6ba" stroke-width="1"/></svg>';
+  return '<div class="chartbox"><div class="ctitle">'+o.title+'</div>'+s+'<div class="small">'+o.note+'</div></div>';
+}
+function trainChart(t){var a=load('train_'+t,[]);return barChart(a.map(function(d,i){return {v:d.s,lab:'N'+d.l,tip:'Essai '+(i+1)+' – niveau '+d.l+' : '+d.s+'/4 du premier coup'};}),
+  {title:'📊 Mes progrès à l\'entraînement',max:4,ticks:[0,2,4],fmt:function(v){return v+'/4';},empty:'Termine une série pour voir ton premier bâton apparaître !',note:'Chaque bâton = une série (N1, N2, N3 = niveau). Le bâton foncé = ta dernière série.'});}
+function selfChart(t){var a=load('self_'+t,[]);return barChart(a.map(function(d,i){return {v:d,lab:''+(i+1),tip:'Essai '+(i+1)+' : '+d+' % de réussite'};}),
+  {title:'📊 Mes essais « Je m\'évalue »',max:100,ticks:[0,50,100],fmt:function(v){return v+' %';},goal:80,goalLab:'prêt !',empty:'Pas encore d\'essai.',note:'Au-dessus de la ligne rouge, tu es prêt pour l\'évaluation.'});}
+function chChart(){var a=load('challenge',[]);return barChart(a.map(function(d,i){return {v:d,lab:''+(i+1),tip:'Défi '+(i+1)+' : '+d+'/15'};}),
+  {title:'📊 Mes Grands Défis',max:15,ticks:[0,5,10,15],fmt:function(v){return ''+v;},empty:'Pas encore de défi relevé.',note:'Score sur 15. Le bâton foncé = ton dernier défi.'});}
+
+/* ---------- Interface ---------- */
+var S={tab:MAP,view:'lesson'};
+var $=function(id){return document.getElementById(id);};
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+function go(t,v){S.tab=t;S.view=v||'lesson';render();window.scrollTo(0,0);}
+function renderTabs(){
+  var h='<button class="tab'+(S.tab===MAP?' on':'')+'" data-t="-1">🗺️ Carte</button>';
+  TABS.forEach(function(t,i){h+='<button class="tab'+(i===S.tab?' on':'')+'" data-t="'+i+'">'+t.icon+' '+t.title+(hasBadge(i)?' 🏅':'')+'</button>';});
+  h+='<button class="tab ch'+(S.tab===CH?' on':'')+'" data-t="5">🏆 Qu\'est-ce que j\'ai retenu ?</button>';
+  $('tabs').innerHTML=h;each('.tab',function(b){b.onclick=function(){go(+b.getAttribute('data-t'));};});
+  var nb=0;for(var i=0;i<5;i++)if(hasBadge(i))nb++;
+  $('badges').innerHTML='Mes insignes : '+TABS.map(function(t,i){return '<span class="bd'+(hasBadge(i)?' got':'')+'" title="'+t.land+'">'+t.icon+'</span>';}).join('')+' <b>'+nb+'/5</b>';
+}
+function render(){
+  renderTabs();
+  if(S.tab===MAP){renderMap();return;}
+  if(S.tab===CH){renderChallenge();return;}
+  var t=TABS[S.tab];
+  var h='<div class="land">'+t.icon+' '+t.land+'</div><div class="comp"><span class="code">'+t.code+'</span><b>Compétence travaillée :</b> '+t.txt+'<div class="reinv">'+t.reinv+'</div></div>';
+  h+='<div class="subnav"><button class="sb'+(S.view==='lesson'?' on':'')+'" data-v="lesson">📖 Leçon</button><button class="sb'+(S.view==='train'?' on':'')+'" data-v="train">✏️ Entraînement</button><button class="sb'+(S.view==='self'?' on':'')+'" data-v="self">🎯 Je vérifie que je suis prêt : je m\'évalue</button></div><div id="zone"></div>';
+  $('main').innerHTML=h;
+  each('.sb',function(b){b.onclick=function(){S.view=b.getAttribute('data-v');render();};});
+  if(S.view==='lesson'){$('zone').innerHTML=LESSONS[S.tab]()+'<div class="actions"><button class="btn" id="goTrain">✏️ Je m\'entraîne</button></div>';$('goTrain').onclick=function(){go(S.tab,'train');};}
+  else if(S.view==='train')startTrain(1);
+  else selfIntro();
+}
+
+/* ---------- Carte ---------- */
+function renderMap(){
+  var h='<div class="card intro"><h2>🗺️ Bienvenue à Polygonia, le pays des formes !</h2><p>Pour devenir <b>Grand Géomètre</b>, explore les 5 territoires dans l\'ordre. Dans chacun : lis la <b>leçon</b>, <b>entraîne-toi</b>, puis <b>vérifie que tu es prêt</b>. Quand tu réussis « Je m\'évalue » (80 % ou plus), tu gagnes l\'<b>insigne</b> du territoire 🏅.</p><p>Quand tu te sens prêt, relève le <b>Grand Défi</b> : toutes les questions mélangées !</p></div><div class="map">';
+  TABS.forEach(function(t,i){var b=hasBadge(i);h+='<button class="spot'+(b?' won':'')+'" data-t="'+i+'"><span class="num">'+(i+1)+'</span><span class="ic">'+t.icon+'</span><span class="nm">'+t.land+'</span><span class="cd">'+t.code+' – '+t.title+'</span><span class="st">'+(b?'🏅 Insigne gagné':'À explorer')+'</span></button>';});
+  h+='<button class="spot final" data-t="5"><span class="ic">🏆</span><span class="nm">Le Grand Défi</span><span class="cd">Qu\'est-ce que j\'ai retenu ? GM7 à GM11</span><span class="st">'+(load('challenge',[]).length?'Record : '+Math.max.apply(null,load('challenge',[]))+'/15':'À relever')+'</span></button></div>';
+  $('main').innerHTML=h;each('.spot',function(b){b.onclick=function(){go(+b.getAttribute('data-t'));};});
+}
+
+/* ---------- Questions ---------- */
+function qHTML(q){
+  var h='<div class="qtext">'+q.q+'</div>';
+  if(q.svg)h+='<div class="qfig">'+q.svg+'</div>';
+  if(q.t==='num')h+='<div class="numrow"><input id="numIn" type="text" inputmode="decimal" autocomplete="off" aria-label="Ta réponse"> <span>'+q.unit+'</span></div>';
+  else{h+='<div class="answers">';q.opts.forEach(function(o,i){h+='<button class="ans'+(q.t==='fig'?' fig':'')+'" data-i="'+i+'">'+o+'</button>';});h+='</div>';}
+  return h;
+}
+function answerText(q,v){if(v===null||v===undefined||v==='')return '(pas de réponse)';if(q.t==='num')return v+' '+q.unit;if(q.t==='fig')return q.names[v];return q.opts[v];}
+function goodText(q){if(q.t==='num')return q.ans+' '+q.unit;if(q.t==='fig')return q.names[q.ans];return q.opts[q.ans];}
+function readNum(){var v=($('numIn').value||'').replace(',','.').trim();return v===''||isNaN(parseFloat(v))?null:parseFloat(v);}
+function isOk(q,v){return q.t==='num'?(v!==null&&Math.abs(v-q.ans)<1e-9):v===q.ans;}
+
+/* ---------- Entraînement ---------- */
+var TR=null;
+function startTrain(lv){TR={lv:lv,qs:makeTrain(S.tab,lv),i:0,tries:0,good:0};showTrain();}
+function showTrain(){
+  var z=$('zone');var lvTxt=['','Niveau 1 – Je reconnais','Niveau 2 – Je réfléchis','Niveau 3 – Je relève le défi'];
+  var h='<div class="lvl">';for(var l=1;l<=3;l++)h+='<button class="lb'+(l===TR.lv?' on':'')+'" data-l="'+l+'">Niveau '+l+'</button>';h+='</div>';
+  if(TR.i>=TR.qs.length){
+    h+='<div class="card"><h2>'+lvTxt[TR.lv]+' : série terminée !</h2><p class="score">'+TR.good+' / 4 réussies du premier coup</p>'+trainChart(S.tab)+'<div class="actions">';
+    if(TR.lv<3)h+='<button class="btn" id="nextLv">Niveau '+(TR.lv+1)+' →</button>';
+    else h+='<button class="btn" id="toSelf">🎯 Je vérifie que je suis prêt →</button>';
+    h+='<button class="btn sec" id="again">🔁 Nouvelle série (niveau '+TR.lv+')</button></div></div>';
+    z.innerHTML=h;bindLv();
+    if($('nextLv'))$('nextLv').onclick=function(){startTrain(TR.lv+1);};
+    if($('toSelf'))$('toSelf').onclick=function(){go(S.tab,'self');};
+    $('again').onclick=function(){startTrain(TR.lv);};return;
+  }
+  var q=TR.qs[TR.i];TR.tries=0;
+  h+='<div class="card"><div class="qhead"><span>'+lvTxt[TR.lv]+'</span><span>Question '+(TR.i+1)+' / 4</span></div><div class="prog"><div style="width:'+(25*TR.i)+'%"></div></div>'+qHTML(q);
+  if(q.t==='num')h+='<div class="actions"><button class="btn" id="valid">Valider</button></div>';
+  h+='<div class="fb" id="fb"></div><div class="actions"><button class="btn" id="next" style="display:none">Suivant →</button></div></div>';
+  if(TR.i===0)h+='<div class="card">'+trainChart(S.tab)+'</div>';
+  z.innerHTML=h;bindLv();
+  $('next').onclick=function(){TR.i++;if(TR.i>=TR.qs.length)push('train_'+S.tab,{l:TR.lv,s:TR.good});showTrain();};
+  if(q.t==='num'){var g=function(){var v=readNum();if(v===null)return;checkTrain(q,v);};$('valid').onclick=g;$('numIn').onkeydown=function(e){if(e.key==='Enter')g();};}
+  else each('#zone .ans',function(b){b.onclick=function(){if(b.disabled)return;checkTrain(q,+b.getAttribute('data-i'),b);};});
+}
+function bindLv(){each('.lb',function(b){b.onclick=function(){startTrain(+b.getAttribute('data-l'));};});}
+function checkTrain(q,v,btn){
+  var ok=isOk(q,v),fb=$('fb');TR.tries++;
+  if(ok){if(TR.tries===1)TR.good++;if(btn)btn.className+=' good';fb.className='fb good';fb.innerHTML='✅ <b>Bravo !</b> '+q.expl;endTrainQ();}
+  else if(TR.tries===1){if(btn){btn.className+=' bad';btn.disabled=true;}fb.className='fb try';fb.innerHTML='🤔 <b>Pas encore.</b> Indice : '+q.hint+' Essaie encore !';if($('numIn')){$('numIn').value='';$('numIn').focus();}}
+  else{if(btn)btn.className+=' bad';fb.className='fb bad';fb.innerHTML='💡 La bonne réponse est : <b>'+goodText(q)+'</b>. '+q.expl;var bs=document.querySelectorAll('#zone .ans');if(bs[q.ans])bs[q.ans].className+=' good';endTrainQ();}
+}
+function endTrainQ(){each('#zone .ans',function(b){b.disabled=true;});if($('valid'))$('valid').disabled=true;if($('numIn'))$('numIn').disabled=true;$('next').style.display='inline-block';$('next').textContent=(TR.i+1<TR.qs.length)?'Suivant →':'Voir mon résultat →';}
+
+/* ---------- Quiz (Je m'évalue + Grand Défi) ---------- */
+var QZ=null;
+function runQuiz(qs,title,onEnd){QZ={qs:qs,i:0,ans:[],sel:null,title:title,end:onEnd};showQuiz();}
+function showQuiz(){
+  if(QZ.i>=QZ.qs.length){QZ.end();return;}
+  var q=QZ.qs[QZ.i],z=$('zone');QZ.sel=null;
+  z.innerHTML='<div class="card"><div class="qhead"><span><b>'+QZ.title+'</b>'+(S.tab===CH?' – '+TABS[q.c].icon+' '+TABS[q.c].code:'')+'</span><span>Question '+(QZ.i+1)+' / '+QZ.qs.length+'</span></div><div class="prog"><div style="width:'+(100*QZ.i/QZ.qs.length)+'%"></div></div>'+qHTML(q)+'<div class="actions"><button class="btn" id="valid" disabled>Valider et continuer →</button></div></div>';
+  if(q.t==='num'){$('numIn').oninput=function(){$('valid').disabled=readNum()===null;};$('numIn').onkeydown=function(e){if(e.key==='Enter'&&readNum()!==null)nextQuiz(q);};}
+  else each('#zone .ans',function(b){b.onclick=function(){each('#zone .ans',function(x){x.className=x.className.replace(' sel','');});b.className+=' sel';QZ.sel=+b.getAttribute('data-i');$('valid').disabled=false;};});
+  $('valid').onclick=function(){nextQuiz(q);};
+}
+function nextQuiz(q){QZ.ans.push(q.t==='num'?readNum():QZ.sel);QZ.i++;showQuiz();window.scrollTo(0,0);}
+function corrList(){var h='<details class="corrbox"><summary>Voir la correction de chaque question</summary>';
+  QZ.qs.forEach(function(q,i){var v=QZ.ans[i],ok=isOk(q,v);h+='<div class="corr"><div><b>'+(i+1)+'.</b> '+q.q+'</div><div class="r '+(ok?'ok':'ko')+'">'+(ok?'✅ ':'❌ ')+'Ta réponse : '+answerText(q,v)+'</div>'+(ok?'':'<div>Bonne réponse : <b>'+goodText(q)+'</b></div>')+'<div class="small">'+q.expl+'</div></div>';});
+  return h+'</details>';}
+
+/* Je m'évalue */
+function selfIntro(){
+  var b=hasBadge(S.tab);
+  $('zone').innerHTML='<div class="card"><h2>🎯 Je vérifie que je suis prêt pour l\'évaluation</h2><p>Tu vas répondre à une question sur <b>chaque savoir-faire</b> de ce territoire. À la fin, ton <b>bilan</b> te dira ce que tu maîtrises et ce que tu dois revoir.</p><p>Si tu n\'as pas encore 80 %, pas de souci : <b>recommence autant de fois que tu veux</b>, les questions changent à chaque fois !</p>'+(b?'<p>🏅 Tu as déjà gagné l\'insigne de '+TABS[S.tab].land+'. Tu peux t\'entraîner encore !</p>':'')+'<div class="actions"><button class="btn" id="startSelf">C\'est parti !</button></div>'+selfChart(S.tab)+'</div>';
+  $('startSelf').onclick=function(){runQuiz(makeSelf(S.tab),'Je m\'évalue',selfEnd);};
+}
+function selfEnd(){
+  var n=QZ.qs.length,sc=0,sk={},order=[];
+  QZ.qs.forEach(function(q,i){var ok=isOk(q,QZ.ans[i]);if(ok)sc++;if(!sk[q.sk]){sk[q.sk]={ok:0,n:0};order.push(q.sk);}sk[q.sk].n++;if(ok)sk[q.sk].ok++;});
+  var pct=Math.round(100*sc/n),ready=pct>=80,newBadge=ready&&!hasBadge(S.tab);
+  push('self_'+S.tab,pct);if(ready)save('badge_'+S.tab,1);
+  var good=order.filter(function(k){return sk[k].ok===sk[k].n;}),bad=order.filter(function(k){return sk[k].ok<sk[k].n;});
+  var h='<div class="card"><h2>📋 Mon bilan</h2><div class="score">'+sc+' / '+n+' <span class="small">('+pct+' %)</span></div>';
+  h+=ready?'<div class="box win">🎉 <b>Tu es prêt pour l\'évaluation !</b>'+(newBadge?' Tu gagnes l\'insigne de <b>'+TABS[S.tab].land+'</b> 🏅':'')+'</div>':'<div class="box key">💪 <b>Encore un petit effort !</b> Relis ce qui est « à revoir », entraîne-toi, puis recommence : les questions seront nouvelles.</div>';
+  h+='<div class="bilan"><div><h3>✅ Je maîtrise</h3>'+(good.length?'<ul>'+good.map(function(k){return '<li>'+k+'</li>';}).join('')+'</ul>':'<p class="small">Pas encore : ça va venir !</p>')+'</div><div><h3>🔁 À revoir</h3>'+(bad.length?'<ul>'+bad.map(function(k){return '<li>'+k+'</li>';}).join('')+'</ul>':'<p class="small">Rien du tout, bravo !</p>')+'</div></div>';
+  h+=selfChart(S.tab)+corrList()+'<div class="actions"><button class="btn" id="redo">🔁 Recommencer (nouvelles questions)</button><button class="btn sec" id="les">📖 Revoir la leçon</button><button class="btn sec" id="tr">✏️ M\'entraîner</button>'+(ready&&S.tab<4?'<button class="btn" id="nx">Territoire suivant : '+TABS[S.tab+1].icon+' '+TABS[S.tab+1].title+' →</button>':'')+(ready&&S.tab===4?'<button class="btn" id="gch">🏆 Le Grand Défi →</button>':'')+'</div></div>';
+  $('zone').innerHTML=h;renderTabs();
+  $('redo').onclick=function(){runQuiz(makeSelf(S.tab),'Je m\'évalue',selfEnd);};
+  $('les').onclick=function(){go(S.tab,'lesson');};$('tr').onclick=function(){go(S.tab,'train');};
+  if($('nx'))$('nx').onclick=function(){go(S.tab+1);};if($('gch'))$('gch').onclick=function(){go(CH);};
+}
+
+/* Grand Défi */
+function renderChallenge(){
+  var best=load('challenge',[]);
+  $('main').innerHTML='<div class="land">🏆 Le Grand Défi de Polygonia</div><div class="comp"><span class="code">GM7 à GM11</span><b>Qu\'est-ce que j\'ai retenu ?</b> Toutes les compétences des polygones, mélangées : triangles, quadrilatères, angles, longueurs et parallélisme.</div><div id="zone"></div>';
+  $('zone').innerHTML='<div class="card"><h2>🏆 Relève le Grand Défi !</h2><p><b>15 questions mélangées</b> : 3 par territoire. Pas d\'indice, pas de leçon sous les yeux : c\'est ta mémoire qui travaille ! À la fin, tu verras ce que tu as retenu dans chaque territoire.</p>'+(best.length?'<p>⭐ Ton record : <b>'+Math.max.apply(null,best)+' / 15</b>. Sauras-tu le battre ?</p>':'')+'<div class="actions"><button class="btn" id="startCh">Je relève le défi !</button></div>'+chChart()+'</div>';
+  $('startCh').onclick=function(){runQuiz(makeChallenge(),'Grand Défi',chEnd);};
+}
+function chEnd(){
+  var sc=0,per=[0,0,0,0,0],tot=[0,0,0,0,0];
+  QZ.qs.forEach(function(q,i){tot[q.c]++;if(isOk(q,QZ.ans[i])){sc++;per[q.c]++;}});
+  var prev=load('challenge',[]),rec=prev.length?Math.max.apply(null,prev):-1;push('challenge',sc);
+  var msg=sc===15?'Parfait ! Tu es un vrai Grand Géomètre ! 👑':sc>=12?'Excellent ! Tu as très bien retenu !':sc>=8?'Beau travail ! Regarde les territoires à revisiter.':'Bon début ! Revisite les territoires, puis retente le défi.';
+  var h='<div class="card"><h2>🏆 Résultat du Grand Défi</h2><div class="score">'+sc+' / 15</div>'+(sc>rec&&rec>=0?'<div class="box win">🎉 Nouveau record !</div>':'')+'<p>'+msg+'</p><h3>Ce que j\'ai retenu, territoire par territoire</h3><table><tr><th>Territoire</th><th>Compétence</th><th>Réussite</th><th>Bilan</th></tr>';
+  TABS.forEach(function(t,i){var ok=per[i]===tot[i];h+='<tr><td>'+t.icon+' '+t.land+'</td><td>'+t.code+'</td><td>'+per[i]+' / '+tot[i]+'</td><td>'+(ok?'✅ Retenu':per[i]>=2?'🟡 Presque':'🔁 À revisiter')+'</td></tr>';});
+  h+='</table>'+chChart()+corrList()+'<div class="actions"><button class="btn" id="again">🔁 Nouveau défi</button><button class="btn sec" id="map">🗺️ Retour à la carte</button></div></div>';
+  $('zone').innerHTML=h;
+  $('again').onclick=function(){runQuiz(makeChallenge(),'Grand Défi',chEnd);};$('map').onclick=function(){go(MAP);};
+}
+render();
+</script>
+</body>
+</html>
