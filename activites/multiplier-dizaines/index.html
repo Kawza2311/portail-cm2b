@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplier les dizaines – Calcul mental</title>
+<style>
+  :root{
+    --bleu:#1d4ed8; --bleu-f:#1e3a8a; --bleu-c:#e0e8ff; --vert:#15803d; --vert-c:#dcfce7;
+    --rouge:#b91c1c; --rouge-c:#fee2e2; --or:#f59e0b; --texte:#1f2328; --fond:#f3f6fc;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:20px;line-height:1.45;color:var(--texte);background:var(--fond);min-height:100dvh}
+  button{font:inherit;cursor:pointer;touch-action:manipulation}
+  header{background:linear-gradient(120deg,var(--bleu-f),var(--bleu));color:#fff;padding:14px 16px}
+  header h1{margin:0;font-size:1.45rem}
+  header p{margin:2px 0 0;opacity:.9;font-size:1rem}
+  main{max-width:820px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 2px 10px rgba(30,58,138,.08);margin-bottom:16px}
+  h2{margin:0 0 10px;color:var(--bleu-f);font-size:1.35rem}
+  .astuce{background:#fff7e0;border-left:8px solid var(--or);border-radius:12px;padding:10px 14px;margin:10px 0}
+  .astuce .eq{font-size:1.25rem;font-weight:700;margin-top:4px}
+  .manches{display:grid;gap:12px}
+  .manche{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border:3px solid var(--bleu-c);border-radius:16px;padding:12px 14px}
+  .manche .nom{font-weight:800;font-size:1.2rem;color:var(--bleu-f);min-width:6.5em}
+  .manche .info{flex:1;min-width:150px;font-size:.95rem;color:#4b5563}
+  .manche .best{font-weight:700;color:var(--vert)}
+  .reglage{display:inline-flex;align-items:center;gap:6px;background:var(--bleu-c);border-radius:999px;padding:4px 6px}
+  .reglage button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--bleu-f);font-weight:800;font-size:1.3rem}
+  .reglage b{min-width:3.6em;text-align:center}
+  .go{border:0;border-radius:14px;padding:12px 22px;background:var(--bleu);color:#fff;font-weight:800;box-shadow:0 4px 0 var(--bleu-f)}
+  .go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bleu-f)}
+  .go.sec{background:#fff;color:var(--bleu-f);border:3px solid var(--bleu-c);box-shadow:none}
+  .go.vert{background:var(--vert);box-shadow:0 4px 0 #14532d}
+  .petit{font-size:.9rem;color:#4b5563}
+  .lien{background:none;border:0;color:var(--bleu);text-decoration:underline;padding:4px 0;font-size:.95rem}
+  /* jeu */
+  .haut{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .chrono{position:relative;width:96px;height:96px;flex:none}
+  .chrono svg{width:96px;height:96px;transform:rotate(-90deg)}
+  .chrono .t{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:1.6rem;color:var(--bleu-f)}
+  .chrono.alerte .t{color:var(--rouge)}
+  .pastilles{display:flex;gap:8px}
+  .pastilles i{width:22px;height:22px;border-radius:50%;background:#e5e7eb;display:block}
+  .pastilles i.cur{outline:3px solid var(--bleu);background:#fff}
+  .pastilles i.ok{background:#22c55e}.pastilles i.ko{background:#ef4444}
+  .calcul{text-align:center;font-size:clamp(2.2rem,8vw,3.4rem);font-weight:800;margin:14px 0 6px;letter-spacing:.02em}
+  .rep{display:inline-block;min-width:3.2em;border-bottom:5px solid var(--bleu);color:var(--bleu);padding:0 .15em}
+  .rep.ok{color:var(--vert);border-color:var(--vert)}.rep.ko{color:var(--rouge);border-color:var(--rouge)}
+  .pave{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:12px auto 0}
+  .pave button{min-height:62px;border-radius:14px;border:3px solid var(--bleu-c);background:#fff;font-size:1.6rem;font-weight:800;color:var(--texte)}
+  .pave button.ok{background:var(--vert);border-color:var(--vert);color:#fff;font-size:1.2rem}
+  .pave button.ef{background:#f3f4f6;font-size:1.2rem}
+  .flash{text-align:center;font-weight:700;min-height:1.6em;margin-top:6px}
+  .flash.ok{color:var(--vert)}.flash.ko{color:var(--rouge)}
+  /* résultat */
+  .score{font-size:2.6rem;font-weight:800;color:var(--bleu-f);text-align:center}
+  .etoiles{text-align:center;font-size:2rem;letter-spacing:4px}
+  .msg{text-align:center;font-weight:700;font-size:1.15rem}
+  .corr{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+  .corr li{border-radius:12px;padding:8px 12px;background:#f8fafc;border:2px solid #e5e7eb}
+  .corr li.ok{border-color:#86efac;background:var(--vert-c)}
+  .corr li.ko{border-color:#fca5a5;background:var(--rouge-c)}
+  .corr .m{display:block;font-size:.9rem;color:#4b5563}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  @media (max-width:520px){body{font-size:18px}.manche .nom{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>✖️ Multiplier les dizaines</h1>
+  <p>Calcul mental · 3 manches de 5 calculs contre la montre</p>
+</header>
+<main id="app"></main>
+
+<script>
+"use strict";
+/* ---------- Réglages des manches ---------- */
+const MANCHES=[
+  {nom:"Manche 1",defaut:50,tables:[2,3,4,5,6],info:"Tables de 2 à 6"},
+  {nom:"Manche 2",defaut:30,tables:[2,3,4,5,6,7,8,9],info:"Tables de 2 à 9"},
+  {nom:"Manche 3",defaut:25,tables:[6,7,8,9],info:"Tables de 6 à 9"}
+];
+const N=5, PAS=5, MIN=10, MAX=180;
+
+/* ---------- Mémoire de l'appareil ---------- */
+const KEY="multiplierDizaines_v1";
+let M={temps:MANCHES.map(m=>m.defaut),best:[null,null,null]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){if(Array.isArray(o.temps)&&o.temps.length===3)M.temps=o.temps;if(Array.isArray(o.best)&&o.best.length===3)M.best=o.best;}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+
+/* ---------- Outils ---------- */
+const app=document.getElementById("app");
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const fr=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+
+/* 5 calculs différents : a dizaines × b dizaines */
+function calculs(m){
+  const T=MANCHES[m].tables,out=[],vus=new Set();let g=0;
+  while(out.length<N&&g++<200){
+    const a=rnd(T),b=rnd(T);const k=Math.min(a,b)+"x"+Math.max(a,b);
+    if(vus.has(k))continue;vus.add(k);
+    out.push({a:a*10,b:b*10,x:a,y:b,r:a*b*100});
+  }
+  return out;
+}
+const methode=c=>`${c.a} × ${c.b} = ${c.x} × ${c.y} × 100 = ${c.x*c.y} × 100 = ${fr(c.r)}`;
+
+/* ---------- Accueil ---------- */
+function accueil(){
+  stop();
+  app.innerHTML=`
+  <div class="card">
+    <h2>Comment on fait ?</h2>
+    <div class="astuce">Je multiplie les chiffres des dizaines, puis j'ajoute <b>deux zéros</b> (une dizaine × une dizaine = une centaine).
+      <div class="eq">30 × 60 → 3 × 6 = 18 → 1 800</div>
+      <div class="eq">20 × 80 → 2 × 8 = 16 → 1 600</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Choisis ta manche</h2>
+    <p class="petit">Chaque manche : 5 calculs. Tu peux changer le temps avec − et +.</p>
+    <div class="manches">${MANCHES.map((m,i)=>`
+      <div class="manche">
+        <span class="nom">${m.nom}</span>
+        <span class="info">${m.info}${M.best[i]!=null?`<br><span class="best">Record : ${M.best[i]} / ${N}</span>`:""}</span>
+        <span class="reglage" aria-label="Temps de la ${m.nom}">
+          <button data-moins="${i}" aria-label="moins de temps">−</button>
+          <b>${M.temps[i]} s</b>
+          <button data-plus="${i}" aria-label="plus de temps">+</button>
+        </span>
+        <button class="go" data-jouer="${i}">Jouer ▶</button>
+      </div>`).join("")}
+    </div>
+    <p><button class="lien" id="defaut">Remettre les temps de départ (50 s, 30 s, 25 s)</button></p>
+  </div>`;
+  app.querySelectorAll("[data-moins]").forEach(b=>b.onclick=()=>{const i=+b.dataset.moins;M.temps[i]=Math.max(MIN,M.temps[i]-PAS);save();accueil();});
+  app.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{const i=+b.dataset.plus;M.temps[i]=Math.min(MAX,M.temps[i]+PAS);save();accueil();});
+  app.querySelectorAll("[data-jouer]").forEach(b=>b.onclick=()=>jouer(+b.dataset.jouer));
+  document.getElementById("defaut").onclick=()=>{M.temps=MANCHES.map(m=>m.defaut);save();accueil();};
+}
+
+/* ---------- Partie ---------- */
+let P=null, minuteur=null;
+function stop(){if(minuteur){clearInterval(minuteur);minuteur=null;}}
+function jouer(m){
+  stop();
+  P={m,cs:calculs(m),i:0,saisie:"",rep:[],total:M.temps[m],fin:0,restant:M.temps[m],bloque:false};
+  P.fin=Date.now()+P.total*1000;
+  ecranJeu();
+  minuteur=setInterval(tic,200);
+}
+function tic(){
+  if(!P)return;
+  P.restant=Math.max(0,Math.ceil((P.fin-Date.now())/1000));
+  majChrono();
+  if(Date.now()>=P.fin)terminer(true);
+}
+function majChrono(){
+  const el=document.getElementById("chrono");if(!el)return;
+  const f=Math.max(0,(P.fin-Date.now())/(P.total*1000));
+  el.querySelector(".t").textContent=P.restant+" s";
+  el.querySelector(".arc").setAttribute("stroke-dashoffset",(1-f)*264);
+  el.classList.toggle("alerte",P.restant<=5);
+}
+function ecranJeu(){
+  const c=P.cs[P.i];
+  app.innerHTML=`
+  <div class="card">
+    <div class="haut">
+      <div><b>${MANCHES[P.m].nom}</b><br><span class="petit">Calcul ${P.i+1} sur ${N}</span></div>
+      <div class="pastilles">${P.cs.map((_,k)=>`<i class="${k<P.i?(P.rep[k]&&P.rep[k].ok?"ok":"ko"):k===P.i?"cur":""}"></i>`).join("")}</div>
+      <div class="chrono" id="chrono"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#e0e8ff" stroke-width="10"/><circle class="arc" cx="50" cy="50" r="42" fill="none" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="0"/></svg><span class="t">${P.restant} s</span></div>
+    </div>
+    <div class="calcul">${c.a} × ${c.b} = <span class="rep" id="rep">${P.saisie||"&nbsp;"}</span></div>
+    <div class="flash" id="flash"></div>
+    <div class="pave">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join("")}<button class="ef" data-ef>⌫</button><button data-n="0">0</button><button class="ok" data-ok>OK</button></div>
+    <div class="actions"><button class="go sec" id="quitter">Arrêter</button></div>
+  </div>`;
+  majChrono();
+  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>taper(b.dataset.n));
+  app.querySelector("[data-ef]").onclick=()=>effacer();
+  app.querySelector("[data-ok]").onclick=()=>valider();
+  document.getElementById("quitter").onclick=accueil;
+}
+function majSaisie(){const r=document.getElementById("rep");if(r)r.innerHTML=P.saisie||"&nbsp;";}
+function taper(d){if(!P||P.bloque||P.saisie.length>=6)return;P.saisie+=d;majSaisie();}
+function effacer(){if(!P||P.bloque)return;P.saisie=P.saisie.slice(0,-1);majSaisie();}
+function valider(){
+  if(!P||P.bloque||!P.saisie)return;
+  const c=P.cs[P.i],v=parseInt(P.saisie,10),ok=v===c.r;
+  P.rep[P.i]={v,ok};P.bloque=true;
+  const r=document.getElementById("rep"),f=document.getElementById("flash");
+  r.classList.add(ok?"ok":"ko");
+  f.className="flash "+(ok?"ok":"ko");
+  f.textContent=ok?"✅ Bravo !":"❌ C'était "+fr(c.r);
+  setTimeout(()=>{if(!P)return;P.i++;P.saisie="";P.bloque=false;if(P.i>=N)terminer(false);else ecranJeu();},ok?450:1100);
+}
+document.addEventListener("keydown",e=>{
+  if(!P)return;
+  if(/^[0-9]$/.test(e.key)){e.preventDefault();taper(e.key);}
+  else if(e.key==="Backspace"){e.preventDefault();effacer();}
+  else if(e.key==="Enter"){e.preventDefault();valider();}
+});
+
+/* ---------- Résultat ---------- */
+function terminer(tempsFini){
+  stop();if(!P)return;
+  const p=P;P=null;
+  const bons=p.rep.filter(r=>r&&r.ok).length;
+  const utilise=Math.min(p.total,Math.round(p.total-Math.max(0,(p.fin-Date.now())/1000)));
+  const ancien=M.best[p.m];
+  if(ancien==null||bons>ancien){M.best[p.m]=bons;save();}
+  const record=ancien!=null&&bons>ancien;
+  const msg=bons===N?(p.m<2?"Parfait ! Tu peux passer à la manche suivante.":"Parfait ! Tu es un champion des dizaines !")
+    :bons>=3?"Bien joué ! Rejoue pour faire 5 sur 5."
+    :tempsFini?"Le temps est écoulé. Tu peux ajouter du temps avec le bouton +, puis rejouer.":"Relis l'astuce, puis rejoue : tu vas progresser !";
+  app.innerHTML=`
+  <div class="card">
+    <h2>${MANCHES[p.m].nom} : résultat</h2>
+    <div class="score">${bons} / ${N}</div>
+    <div class="etoiles">${"⭐".repeat(bons)}${"☆".repeat(N-bons)}</div>
+    <p class="msg">${tempsFini?"⏰ Temps écoulé ! ":"⏱️ Terminé en "+utilise+" s. "}${msg}</p>
+    ${record?`<p class="msg" style="color:var(--vert)">🎉 Nouveau record !</p>`:""}
+    <ul class="corr">${p.cs.map((c,k)=>{const r=p.rep[k];const cls=r?(r.ok?"ok":"ko"):"";
+      return `<li class="${cls}"><b>${c.a} × ${c.b} = ${fr(c.r)}</b> ${r?(r.ok?"✅":"❌ (tu as écrit "+fr(r.v)+")"):"⏰ pas eu le temps"}<span class="m">${methode(c)}</span></li>`;}).join("")}</ul>
+    <div class="actions">
+      <button class="go" id="rejouer">🔁 Rejouer la ${MANCHES[p.m].nom.toLowerCase()}</button>
+      ${p.m<2?`<button class="go vert" id="suivante">${MANCHES[p.m+1].nom} (${M.temps[p.m+1]} s) ▶</button>`:""}
+      <button class="go sec" id="menu">Choisir une manche</button>
+    </div>
+  </div>`;
+  document.getElementById("rejouer").onclick=()=>jouer(p.m);
+  const s=document.getElementById("suivante");if(s)s.onclick=()=>jouer(p.m+1);
+  document.getElementById("menu").onclick=accueil;
+}
+
+accueil();
+</script>
+</body>
+</html>
