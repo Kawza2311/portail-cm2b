@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'île aux mots · O1 à O9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux, encourageant, jamais moqueur — un élève seul devant la tablette
+   IDEA: l'île aux mots : chaque compétence est une île colorée où l'on gagne des étoiles
+   PICTURE: la phrase à compléter en grand, les étoiles qui s'ajoutent, le graphique des progrès
+   COLOUR and TYPE: ciel clair, 9 couleurs vives (une par île), étoiles dorées ; Fredoka + Atkinson Hyperlegible
+   LAYOUT: accueil (choix du numéro, 9 îles), puis 3 onglets Leçon / Entraînement / Je m'évalue */
+:root{color-scheme:light dark;--bg:light-dark(#eaf4ff,#0f1630);--card:light-dark(#ffffff,#1a2342);--ink:light-dark(#1d2350,#eef1fb);--mute:light-dark(#5b6390,#a7afd3);--line:light-dark(#d4ddf3,#33406b);--gold:#ffb703;--ok:light-dark(#1f9d55,#52d68a);--ko:light-dark(#d64545,#ff8080);--c:#4361ee;--okbg:light-dark(#e3f7eb,#173a28);--kobg:light-dark(#fde7e7,#4a1e1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 10% 100%,light-dark(#c9f2ec,#12304a) 0,transparent 45%),radial-gradient(ellipse at 95% 90%,light-dark(#ffe3f1,#2e1840) 0,transparent 40%),var(--bg);background-attachment:fixed;color:var(--ink);font:21px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.f{font-family:Fredoka,"Atkinson Hyperlegible",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--c);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:12px max(3vw,14px);background:linear-gradient(100deg,#4361ee,#7b2cbf 55%,#f15bb5);color:#fff}
+header h1{margin:0;font-size:clamp(24px,3vw,32px);font-weight:700;display:flex;align-items:center;gap:10px}
+.hright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);border-radius:999px;padding:6px 16px;font-weight:700;font-size:19px;min-height:44px}
+.pill svg{width:26px;height:26px}
+main{padding:clamp(14px,2.6vw,34px) max(3vw,14px);max-width:1200px;margin:auto}
+.hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:20px}
+.hero h2{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.1}
+.hero p{margin:4px 0 0;color:var(--mute)}
+.islands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.isl{position:relative;text-align:left;border-radius:26px;background:var(--card);padding:18px 18px 16px;min-height:170px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 0 var(--c),0 12px 24px rgba(30,40,90,.12);border:3px solid var(--c);transition:transform .15s}
+.isl:hover{transform:translateY(-3px)}
+.isl .code{font:700 40px/1 Fredoka,sans-serif;color:var(--c)}
+.isl .tt{font-size:19px;line-height:1.25;font-weight:700}
+.isl .meta{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:17px;color:var(--mute)}
+.isl .meta svg{width:22px;height:22px}
+.isl .medal{position:absolute;top:12px;right:12px;width:54px;height:54px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.who button{width:56px;height:56px;border-radius:16px;background:var(--card);border:3px solid var(--line);font:700 22px Fredoka,sans-serif}
+.who button:hover{border-color:#4361ee}
+.who .guest{width:auto;padding:0 18px;font:400 18px "Atkinson Hyperlegible",sans-serif}
+.back{min-height:48px;padding:4px 18px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:19px;font-weight:700}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:16px 0 10px}
+.chead .code{font:700 44px/1 Fredoka,sans-serif;color:var(--c)}
+.chead h2{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.tab{min-height:58px;padding:6px 24px;border-radius:18px;background:var(--card);border:3px solid var(--line);font:600 22px Fredoka,sans-serif;display:flex;align-items:center;gap:10px}
+.tab .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--line);font-size:18px}
+.tab.on{background:var(--c);border-color:var(--c);color:#fff}.tab.on .n{background:rgba(255,255,255,.3)}
+.panel{background:var(--card);border-radius:26px;padding:clamp(18px,3vw,34px);box-shadow:0 10px 30px rgba(30,40,90,.08)}
+/* leçon */
+.lesson h3{font-size:26px;margin:18px 0 8px;color:var(--c)}
+.lesson h3:first-child{margin-top:0}
+.lesson p{margin:6px 0}
+.rule{background:color-mix(in srgb,var(--c) 10%,var(--card));border-radius:18px;padding:14px 18px;margin:10px 0}
+.tip{border-left:8px solid var(--gold);background:light-dark(#fff7df,#34290b);border-radius:14px;padding:12px 18px;margin:12px 0}
+.tip b.h{display:block;font-family:Fredoka,sans-serif;font-size:22px;color:light-dark(#b07700,#ffcf5a)}
+.ex{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.ex li{background:light-dark(#f4f6fd,#222c50);border-radius:12px;padding:8px 14px}
+.lesson u{text-decoration:none;background:var(--gold);color:#1d2350;border-radius:5px;padding:0 4px;font-weight:700}
+table.t{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:19px}
+table.t th,table.t td{padding:8px 12px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
+table.t th{color:var(--c);font-family:Fredoka,sans-serif;font-size:20px}
+.scroll{overflow-x:auto}
+.goto{display:flex;justify-content:center;margin-top:20px}
+/* exercice */
+.start{text-align:center}
+.start p{font-size:22px}
+.go{min-height:66px;padding:8px 34px;border-radius:20px;background:var(--c);color:#fff;font:600 25px Fredoka,sans-serif;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.go[disabled]{opacity:.45;cursor:default}
+.go.alt{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.bar1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:15px;height:15px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.ko{background:var(--ko)}.dots i.done{background:var(--c)}.dots i.cur{background:var(--card);outline:3px solid var(--c)}
+.cons{font-size:21px;color:var(--mute);margin:6px 0}
+.sent{font:500 clamp(28px,4vw,46px)/1.5 Fredoka,sans-serif;text-align:center;margin:22px 0 26px}
+.blank{display:inline-block;min-width:3.2em;padding:0 .3em;border-bottom:5px solid var(--c);color:var(--c);font-weight:600}
+.blank.ok{color:var(--ok);border-color:var(--ok)}.blank.ko{color:var(--ko);border-color:var(--ko)}
+.inf{font-size:.66em;color:var(--mute)}
+.labels{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.lab{min-width:140px;min-height:84px;padding:8px 26px;border-radius:20px;background:var(--card);border:4px solid var(--line);font:600 clamp(28px,3.6vw,40px)/1 Fredoka,sans-serif;box-shadow:0 5px 0 var(--line)}
+.lab.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.lab.good{border-color:var(--ok);background:var(--okbg)}.lab.bad{border-color:var(--ko);background:var(--kobg)}
+.kb{max-width:900px;margin:14px auto 0;display:grid;gap:7px}
+.kr{display:flex;gap:6px;justify-content:center}
+.k{flex:1;max-width:66px;min-height:56px;border-radius:12px;background:var(--card);border:3px solid var(--line);font:700 24px "Atkinson Hyperlegible",sans-serif}
+.k.w{max-width:190px;flex:2.4;font-size:19px}.k.acc{background:light-dark(#fff6d6,#3a3010)}
+.fb{margin:18px auto 0;max-width:820px;border-radius:18px;padding:14px 20px;text-align:center;font-size:22px}
+.fb.ok{background:var(--okbg);color:var(--ok);font-weight:700}.fb.ko{background:var(--kobg)}
+.fb.ko b{color:var(--ko)}
+.fb small{display:block;color:var(--ink);font-weight:400;font-size:19px;margin-top:4px}
+.starpop{display:inline-block;vertical-align:middle;width:40px;height:40px;margin-right:8px}
+@media(prefers-reduced-motion:no-preference){.starpop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.2) rotate(-40deg);opacity:0}}.end{animation:rise .4s ease-out}@keyframes rise{from{transform:translateY(14px);opacity:0}}}
+/* fin */
+.end{text-align:center}
+.big{font:700 clamp(54px,9vw,96px)/1 Fredoka,sans-serif;color:var(--c)}
+.big small{font-size:.45em;color:var(--mute)}
+.stars{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:10px 0}
+.stars svg{width:34px;height:34px}
+.msg{font:600 clamp(22px,2.6vw,30px)/1.3 Fredoka,sans-serif;margin:14px auto 4px;max-width:820px}
+.msg2{max-width:780px;margin:6px auto 0;color:var(--mute)}
+.recap{list-style:none;padding:0;margin:20px auto 0;max-width:900px;text-align:left;display:grid;gap:6px}
+.recap li{display:flex;gap:10px;align-items:baseline;padding:8px 14px;border-radius:12px;background:light-dark(#f4f6fd,#222c50);font-size:19px}
+.recap .g{color:var(--ok);font-weight:700}.recap .b{color:var(--ko);font-weight:700}
+.medalbig{width:110px;height:110px;display:block;margin:0 auto 6px}
+/* graphique */
+.chart{margin:26px auto 0;max-width:900px;text-align:left}
+.chart h3{font-size:24px;margin:0 0 4px}
+.chart .lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:17px;color:var(--mute);margin-bottom:8px}
+.chart .lg b{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:220px;padding:10px 10px 0;border-bottom:3px solid var(--line);overflow-x:auto;background:repeating-linear-gradient(to top,transparent 0 43px,var(--line) 43px 44px)}
+.bc{flex:0 0 56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bc .v{font-weight:700;font-size:16px;margin-bottom:4px;white-space:nowrap}
+.bc .b{width:42px;border-radius:10px 10px 0 0;background:var(--c);min-height:4px}
+.bc .b.ev{background:var(--gold)}
+.bl{display:flex;gap:10px;padding:4px 10px 0;overflow-x:hidden}
+.bl span{flex:0 0 56px;text-align:center;font-size:15px;color:var(--mute)}
+.empty{color:var(--mute);font-size:18px;padding:12px 0}
+@media(max-width:600px){body{font-size:18px}.k{min-height:46px;font-size:19px}.tab{font-size:19px;padding:6px 14px}}
+</style>
+</head>
+<body>
+<header><h1><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30c6-4 12-4 16-1s10 3 16-1v7H4z" fill="#2ec4b6"/><path d="M8 29c2-9 10-14 20-12-5 2-8 6-9 12z" fill="#80b918"/><circle cx="30" cy="9" r="5" fill="#ffd23f"/></svg>L'île aux mots</h1><div class="hright" id="hr"></div></header>
+<main id="stage"></main>
+<script>
+{
+/* ================= COMPÉTENCES ================= */
+const NB=22;
+const COMPS=[
+ ["O1","Verbes en -ger / -guer au présent","Je sais orthographier les verbes en -ger/-guer au présent."],
+ ["O2","Verbes en -yer / -eter / -eler au présent","Je sais orthographier les verbes en -yer/-eter/-eler au présent."],
+ ["O3","a/à · on/ont · et/est · son/sont","Je sais écrire sans erreur les homophones : a/à, on/ont, et/est, sont/son."],
+ ["O4","ou / où","Je sais écrire sans erreur les homophones : ou/où."],
+ ["O5","ce / se","Je sais écrire sans erreur les homophones : ce/se."],
+ ["O6","ces / ses","Je sais écrire sans erreur les homophones : ces/ses."],
+ ["O7","c'est / s'est / sais / sait","Je sais écrire sans erreur les homophones : c'est / s'est / sais / sait."],
+ ["O8","la / l'a / l'as / là","Je sais écrire sans erreur les homophones : la / l'a / l'as / là."],
+ ["O9","Pluriel en -ou, -al, -eau, -eu","Je sais écrire le pluriel des noms et des adjectifs (cas particuliers : -ou, -al, -eau, -eu)."]];
+const CM={};COMPS.forEach(([c,t,l])=>CM[c]={c,t,l});
+
+/* ================= OUTILS ================= */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rngFrom(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return mulberry(h>>>0)}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const shuffle=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>[...Array(n).keys()];
+const norm=s=>String(s).trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function expand(f,r){return f.replace(/\{([^}]*)\}/g,(_,g)=>pick(r,g.split('|')))}
+const today=()=>new Date().toLocaleDateString('fr-FR');
+const gradeOf=(g,t)=>{const s=Math.round(g*10/t);return s>=9?'A':s>=6?'PA':'NA'};
+
+/* ================= BANQUES DE PHRASES (homophones) =================
+   ___ = le trou. {a|b} = variantes. */
+const HB={
+O3:{pairs:{'a/à':['a','à'],'et/est':['et','est'],'on/ont':['on','ont'],'son/sont':['son','sont']},
+ f:{
+ a:["Mon voisin ___ {un grand chien|une moto rouge|trois chats|un jardin fleuri|une barbe grise|un potager}.","{Léa|Tom|Ma cousine|Le petit garçon} ___ {perdu sa gomme|gagné la course|fini son dessin|oublié son cahier}.","{Le bébé|Mon petit frère|Le chaton} ___ {froid|faim|sommeil|soif}.","Mon frère ___ {dix ans|un vélo neuf|mal à la tête|une bonne idée|un rhume}.","La maîtresse ___ {corrigé les cahiers|lu une histoire|écrit au tableau|ouvert la fenêtre|distribué les fiches}.","Qui ___ {pris mon stylo|fermé la porte|éteint la lumière|mangé le gâteau|gagné le match} ?"],
+ 'à':["Nous allons ___ {la piscine|la bibliothèque|la plage|la boulangerie|la ferme|la gare}.","Je pense souvent ___ {mes vacances|ma grand-mère|mon anniversaire|mes amis|ce voyage}.","{Ma tante|Mon oncle|Ma marraine} habite ___ {Paris|Lyon|Marseille|Lille|Nantes}.","Les enfants jouent ___ {la marelle|cache-cache|chat perché|la corde à sauter|la balle}.","{Le match|Le film|Le spectacle} commence ___ {dix heures|midi|quatorze heures|vingt heures}.","Il offre des fleurs ___ {sa mère|sa voisine|sa maîtresse|sa grand-mère}."],
+ et:["J'aime les {pommes|bananes|prunes} ___ les {poires|fraises|cerises|abricots}.","Il prend son sac ___ {part à l'école|ferme la porte|met son manteau|sort de la classe}.","Le ciel est gris ___ {le vent souffle|la pluie tombe|il fait froid|les rues sont vides}.","{Lina|Sarah|Nina} ___ {Hugo|son frère|sa cousine|son voisin} jouent ensemble.","J'ai un chat ___ {deux poissons|un lapin|un chien|un hamster}."],
+ est:["Le ciel ___ {gris|bleu|nuageux|tout noir} ce matin.","{Ma sœur|Ma mère|Mon cousin} ___ {malade|en vacances|à la maison|au travail}.","Ce livre ___ {passionnant|trop long|très drôle|un peu triste|abîmé}.","Le chat ___ {monté sur le toit|parti dans le jardin|caché sous le lit|couché au soleil}.","{La soupe|Cette tarte|Le chocolat} ___ {trop chaude|délicieuse|froide|sur la table}."],
+ on:["{Ce soir|Ce week-end|Mercredi}, ___ {regarde un film|mange des crêpes|joue aux cartes|va au cinéma}.","À la récréation, ___ {joue au ballon|court partout|discute ensemble|saute à la corde}.","Demain, ___ {part en sortie|va au musée|fait du sport|visite une ferme}.","En été, ___ {se baigne dans la mer|mange des glaces|dort sous la tente|se couche tard}."],
+ ont:["Les élèves ___ {fini leur travail|rangé la classe|chanté une chanson|lu un album}.","Mes parents ___ {acheté une voiture|repeint la cuisine|visité Rome|planté un arbre}.","Les {chats|chiots|lapins} ___ {mangé leurs croquettes|dormi au soleil|joué dans le jardin}.","Mes {cousins|voisins|grands-parents} ___ {une grande maison|deux chiens|un bateau|un piano}."],
+ son:["{Paul|Malik|Inès|Mon ami} range ___ {cartable|stylo|vélo|pull}.","Elle cherche ___ {chat|manteau|livre|parapluie|cahier}.","Le chien dort dans ___ {panier|coin|lit|abri}.","{Mon ami|Le petit garçon|Ma voisine} a perdu ___ {ballon|bonnet|parapluie|écharpe}."],
+ sont:["Les enfants ___ {dans la cour|très sages|en retard|au gymnase|fatigués}.","Mes amis ___ {partis en vacances|arrivés à l'heure|restés chez eux|venus me voir}.","Ces {fleurs|roses|tulipes} ___ {magnifiques|fanées|très parfumées|rouges}.","Les oiseaux ___ {sur le toit|dans leur nid|dans l'arbre|partis vers le sud}."]},
+ plan:['a/à','a/à','a/à','et/est','et/est','et/est','on/ont','on/ont','son/sont','son/sont']},
+O4:{opts:['ou','où'],f:{
+ ou:["Il hésite entre {le chocolat ___ la vanille|la piscine ___ le cinéma|un livre ___ un jeu}.","On mange {à la cantine ___ à la maison|des frites ___ des légumes|avant ___ après le match} ?","Écris {au stylo ___ au crayon|sur ton cahier ___ sur une feuille}.","Veux-tu {du lait ___ du jus|une pomme ___ une poire|du riz ___ des pâtes|de l'eau ___ du sirop|une crêpe ___ une gaufre} ?","Nous partirons {lundi ___ mardi|à la mer ___ à la montagne|en train ___ en voiture|à pied ___ à vélo|en juillet ___ en août}.","Prends {un crayon ___ un feutre|ton bonnet ___ ta capuche|le bus ___ le métro|une règle ___ une équerre|ton vélo ___ ta trottinette}.","Tu peux jouer {dehors ___ dans ta chambre|aux cartes ___ aux dames|au ballon ___ à la corde|seul ___ avec ta sœur}.","Est-ce {un garçon ___ une fille|un chat ___ un chien|un merle ___ un moineau|un loup ___ un renard} ?","{Tôt ___ tard|Un jour ___ l'autre|Aujourd'hui ___ demain}, tu comprendras.","Il viendra {seul ___ avec son frère|ce soir ___ demain|à midi ___ à deux heures|en bus ___ en taxi}.","Tu préfères {le rouge ___ le bleu|lire ___ dessiner|le foot ___ le basket|la mer ___ la campagne} ?"],
+ 'où':["Je me demande ___ {sont passés mes gants|il a appris cette chanson|elle a trouvé ce chat}.","Le pays ___ {vit mon cousin|nous partons en vacances|est né mon grand-père} est très loin.","Par ___ {passe le bus|faut-il aller|est sorti le voleur} ?","___ as-tu rangé {ton cahier|tes clés|la colle|mon livre|ta trousse|le ballon|tes chaussures} ?","Je ne sais pas ___ {se trouve la gare|habite Léo|est passé le chat|j'ai mis ma gomme|commence le chemin}.","La ville ___ {j'habite|je suis né|vit ma tante|nous allons} est {jolie|calme|grande}.","___ vas-tu {ce soir|pendant les vacances|si vite|avec ce gros sac|demain matin} ?","Le jour ___ {il a neigé|tu es arrivé|nous sommes partis|le chat a disparu}, il faisait froid.","Montre-moi l'endroit ___ {tu as caché le trésor|tu as trouvé ce caillou|tu es tombé|le bus s'arrête}.","Dis-moi ___ {tu as mis mes lunettes|se cache le chat|tu as acheté ce pain|nous allons dormir}.","{C'est la maison|Voici le parc|C'est l'école} ___ {j'ai grandi|nous jouions|ma mère travaillait}."]},
+ plan:['ou','ou','ou','ou','ou','où','où','où','où','où']},
+O5:{opts:['ce','se'],f:{
+ ce:["___ {garçon|chat|monsieur} est très gentil.","Prends ___ {pinceau|stylo|cahier} et commence.","___ {n'est pas grave|sera bientôt les vacances|n'est pas ma faute}.","___ {chien|livre|gâteau|manteau|vélo|tableau} est à {moi|mon frère|ma cousine}.","Regarde ___ {bateau|nuage|château|tableau|papillon|camion} !","___ {matin|soir|week-end|mercredi}, nous allons {au parc|à la piscine|chez mamie}.","Je ne comprends pas ___ {qu'il dit|que tu veux|que tu racontes|qu'elle cherche}.","Range ___ {jouet|crayon|pull|ballon|livre} dans {le placard|ton sac|la caisse}.","Tu as aimé ___ {film|spectacle|repas|dessin animé|livre} ?"],
+ se:["{Le soleil|La lune} ___ {lève|couche|cache} derrière la colline.","Les feuilles ___ {détachent|envolent} avec le vent.","{Tom|Mon chien|La petite fille} ___ {promène au bord de la rivière|baigne dans le lac|promène dans les bois}.","{Le chat|Le chien|Le lapin} ___ {lave|cache|repose|roule} sous la table.","Mon frère ___ {réveille|lève|couche} toujours {tôt|tard|en chantant}.","Les enfants ___ {disputent|amusent|reposent|cachent} dans la cour.","{Elle|Ma sœur|Léa} ___ {coiffe|regarde|maquille} devant le miroir.","{Il|Mon oncle|Le vieux monsieur} ___ {souvient|moque|méfie} de tout.","Mes amis ___ sont {perdus|trompés|cachés|levés tôt|bien amusés}."]},
+ plan:['ce','ce','ce','ce','ce','se','se','se','se','se']},
+O6:{opts:['ces','ses'],f:{
+ ces:["Je n'aime pas ___ {bonbons|chaussettes|lunettes}-là.","Où as-tu acheté ___ {baskets|crayons|cartes} ?","___ {nuages|vagues|montagnes} sont immenses.","Regarde ___ {nuages|oiseaux|étoiles|papillons|avions} dans le ciel !","___ {chaussures|livres|fleurs|jouets|tartes} sont à vendre.","Tu vois ___ {enfants|chiens|voitures|maisons|vaches} là-bas ?","J'aime beaucoup ___ {histoires|chansons|dessins|couleurs|photos}-là.","Qui a laissé ___ {papiers|crayons|ballons|gobelets|chaussettes} par terre ?","___ {pommes|cerises|prunes|fraises|tomates} sont {mûres|délicieuses|abîmées}."],
+ ses:["{Le chien|Le chat|Le lapin} cherche ___ {jouets|croquettes|petits} partout.","{Ma tante|Le facteur|L'élève} a rangé ___ {affaires|lettres|crayons} sur l'étagère.","{Le peintre|L'artiste} nettoie ___ {pinceaux|outils|mains}.","{Léo|Malik|Ma sœur} range ___ {affaires|cahiers|jouets|vêtements} dans {sa chambre|son armoire|un carton}.","Elle a oublié ___ {lunettes|clés|gants|baskets} chez {sa mère|son amie|sa tante}.","Le chat lèche ___ {pattes|moustaches|petits}.","Mon voisin promène ___ {deux|trois|quatre} chiens tous les {soirs|matins|jours}.","{Julie|Sami|Mon cousin} invite ___ {amis|cousins|voisins|camarades} pour son anniversaire.","Le roi parle à ___ {soldats|ministres|sujets|chevaliers}."]},
+ plan:['ces','ces','ces','ces','ces','ses','ses','ses','ses','ses']},
+O7:{opts:["c'est","s'est","sais","sait"],f:{
+ "c'est":["{Cette fois|Aujourd'hui|Maintenant}, ___ {ton tour|mon tour|fini}.","Écoute, ___ {ma sœur qui a gagné|ton chien qui aboie|le vent qui souffle}.","___ {mon meilleur ami|ma maison|un bon livre|le jour de mon anniversaire|ma voisine|notre école}.","Regarde, ___ {un écureuil|la neige|le facteur|un arc-en-ciel|ton frère} !","___ {difficile|facile|amusant|fatigant|agréable} de {faire du vélo|nager longtemps|jouer aux échecs}.","Je crois que ___ {l'heure de partir|une bonne idée|la bonne réponse|le bon chemin}."],
+ "s'est":["Le soleil ___ {levé|couché} {tôt|derrière la colline}.","{Ma mère|Notre voisine|La maîtresse} ___ {assise|arrêtée|retournée} {devant la porte|sans rien dire}.","{Mon frère|Le petit garçon|Mon voisin} ___ {blessé|levé tôt|caché sous la table|endormi en classe}.","{Le chat|Le chaton|L'écureuil} ___ {endormi|sauvé|perché|caché} sur le toit.","Hier, {Léa|ma sœur|Inès} ___ {trompée|perdue|amusée|reposée} au parc.","{Le vase|Le verre|Le bol} ___ {cassé|renversé|brisé} en tombant."],
+ sais:["Je ___ que {tu es fort|tu as raison|tu viendras} !","Tu ___ {lire|nager|écrire} depuis {longtemps|l'âge de six ans} ?","Je ___ {nager|lire l'heure|faire du vélo|compter en anglais|dessiner un cheval}.","Tu ___ {où il habite|la réponse|jouer de la guitare|faire des crêpes|qui a gagné} ?","Je ne ___ pas {pourquoi il pleure|quoi répondre|où est mon sac|qui a téléphoné}."],
+ sait:["Le chien ___ {rapporter la balle|donner la patte|s'asseoir}.","Personne ne ___ {où il est parti|qui a cassé le vase|la réponse}.","{Mon frère|Ma cousine|Le petit Hugo} ___ {nager|compter jusqu'à mille|faire des crêpes|siffler}.","Elle ___ {la réponse|où se trouve la gare|jouer du piano|parler anglais}.","On ne ___ jamais {ce qui peut arriver|qui va gagner|quel temps il fera}.","Qui ___ {la réponse|où est mon stylo|faire ce calcul|chanter cette chanson} ?"]},
+ plan:["c'est","c'est","c'est","s'est","s'est","s'est","sais","sais","sait","sait"]},
+O8:{opts:["la","l'a","l'as","là"],f:{
+ la:["Je vois ___ {mer|lune|tour Eiffel} {depuis ma fenêtre|au loin}.","Prends ___ {balle|clé|corde} {rouge|bleue|verte}.","___ {maîtresse|voisine|boulangère|directrice} {sourit|arrive|chante}.","Je ferme ___ {porte|fenêtre|boîte|valise|trousse}.","Cette {chanson|poésie|fable}, je ___ {connais|sais|récite} par cœur.","___ {neige|pluie|grêle} tombe depuis {ce matin|hier|une heure}."],
+ "l'a":["Mon dessin, {papa|maman|la maîtresse} ___ {affiché|regardé|admiré}.","Le bus ? Mon frère ___ {raté|attendu|pris} ce matin.","Le ballon ? {Mon frère|Le gardien|Mon voisin} ___ {perdu|lancé|crevé|rattrapé}.","Ce livre, {Léa|ma sœur|Tom} ___ {lu|rangé|prêté|oublié} hier.","Le chat ? {Ma mère|La voisine|Mon père} ___ {nourri|caressé|soigné|brossé}.","Le gâteau, qui ___ {mangé|préparé|coupé|apporté} ?"],
+ "l'as":["Mon stylo, tu ___ {pris|cassé|perdu} ?","Le gâteau, tu ___ {goûté|préparé|partagé} ?","Ton cahier, tu ___ {oublié|rangé|retrouvé|signé} ?","Ce film, tu ___ {vu|aimé|regardé|raconté} ?","Le ballon, tu ___ {lancé trop haut|perdu dans le jardin|caché sous le banc}.","Ton frère, tu ___ {appelé|prévenu|attendu|aidé} ?"],
+ "là":["Le chat dort ___, {sous le lit|sur le coussin|près du radiateur}.","Viens ___, {vite|tout de suite|s'il te plaît} !","Pose ton sac ___, près de {la porte|la fenêtre|ton bureau}.","Je suis ___ ! Viens me {chercher|voir|rejoindre}.","Ce {jour|soir|matin}-___, il faisait très {beau|froid|chaud}.","Qui est ___ {?|derrière la porte ?}","Il est ___ depuis {une heure|ce matin|midi|longtemps}.","Mets-toi ___, à côté de {Léo|moi|la fenêtre|ton camarade}."]},
+ plan:["la","la","la","l'a","l'a","l'as","l'as","là","là","là"]}
+};
+/* astuces et justifications */
+const AST={
+O1:"<b>Astuce :</b> les verbes en <b>-ger</b> gardent le <b>e</b> devant <b>-ons</b> pour garder le son [j] : nous mang<u>e</u>ons. Les verbes en <b>-guer</b> gardent le <b>u</b> partout : nous navig<u>u</u>ons, je navigue.",
+O2:"<b>Astuce :</b> <b>-yer</b> : le y devient <b>i</b> devant un e muet (je nettoie, ils essuient) mais pas devant -ons, -ez (nous nettoyons). <b>-eler / -eter</b> : la consonne <b>double</b> devant un e muet (j'appelle, je jette). Attention : acheter, peler, modeler prennent un <b>accent grave</b> (j'achète).",
+O3:"<b>Astuce :</b> <b>a</b> → on peut dire « avait » ; <b>à</b> → non. <b>est</b> → « était » ; <b>et</b> → « et puis ». <b>ont</b> → « avaient » ; <b>on</b> → « il ». <b>sont</b> → « étaient » ; <b>son</b> → « mon ».",
+O4:"<b>Astuce :</b> <b>ou</b> → on peut dire « ou bien » (un choix). <b>où</b> → indique un lieu ou un moment.",
+O5:"<b>Astuce :</b> <b>se</b> est devant un verbe (il se lave → je me lave). <b>ce</b> est devant un nom (on peut dire « cette ») ou veut dire « cela ».",
+O6:"<b>Astuce :</b> <b>ses</b> → les siens, à lui ou à elle (son, sa → ses). <b>ces</b> → ceux-là, on les montre (ce, cette → ces).",
+O7:"<b>Astuce :</b> <b>c'est</b> → « cela est ». <b>s'est</b> → devant un verbe : il s'est levé (je me suis levé). <b>sais</b> → savoir avec je ou tu. <b>sait</b> → savoir avec il, elle, on.",
+O8:"<b>Astuce :</b> <b>la</b> → on peut dire « le » ou « une ». <b>l'a</b> → « l'avait » (il, elle, on). <b>l'as</b> → « l'avais » (tu). <b>là</b> → un lieu, on peut dire « ici ».",
+O9:"<b>Astuce :</b> -al → <b>-aux</b> (chevaux) sauf bal, festival, carnaval, chacal, récital, régal, banal, natal, naval, fatal (-als). -eau → <b>-eaux</b>. -eu → <b>-eux</b> sauf pneu, émeu, bleu (-eus). -ou → <b>-ous</b> sauf bijou, caillou, chou, genou, hibou, joujou, pou (-oux)."};
+const JUST={
+ a:"verbe avoir : on peut dire « avait »",'à':"on ne peut pas dire « avait »",
+ et:"on peut dire « et puis »",est:"verbe être : on peut dire « était »",
+ on:"on peut dire « il »",ont:"verbe avoir : on peut dire « avaient »",
+ son:"on peut dire « mon »",sont:"verbe être : on peut dire « étaient »",
+ ou:"on peut dire « ou bien »",'où':"indique un lieu ou un moment",
+ ce:"devant un nom, ou veut dire « cela »",se:"devant un verbe : on peut dire « me » (je me…)",
+ ces:"on montre : ces … -là",ses:"à lui, à elle : son, sa → ses",
+ "c'est":"on peut dire « cela est »","s'est":"devant un verbe : je me suis…",sais:"verbe savoir avec je ou tu",sait:"verbe savoir avec il, elle, on",
+ la:"on peut dire « le » ou « une »","l'a":"on peut dire « l'avait »","l'as":"avec tu : on peut dire « l'avais »","là":"un lieu : on peut dire « ici »",
+ geons:"-ger : je garde le e devant -ons (nous mangeons)",gue:"-guer : je garde le u (je navigue, nous naviguons)",reg:"terminaison habituelle, comme chanter (je mange, ils nagent)",
+ yi:"-yer : le y devient i devant un e muet (je nettoie)",yk:"-yer : devant -ons et -ez, je garde le y (nous nettoyons)",dbl:"-eler / -eter : la consonne double devant un e muet (j'appelle)",sgl:"-eler / -eter : pas de double consonne devant -ons, -ez (nous appelons)",grave:"acheter, peler, modeler : accent grave (j'achète)",
+ aux:"-al → -aux",als:"exception : -al → -als",eaux:"-eau → -eaux",eux:"-eu → -eux",eus:"exception : -eu → -eus",ous:"-ou → -ous",oux:"exception : -ou → -oux"};
+const KINDS={O1:['geons','gue','reg'],O2:['yi','yk','dbl','sgl','grave'],O9:['aux','als','eaux','eux','eus','ous','oux']};
+
+/* ================= GÉNÉRATEURS ================= */
+function homItem(code,ans,r,usedF,usedS){
+  const B=HB[code];let opts=B.opts;
+  if(code==='O3')opts=Object.values(B.pairs).find(p=>p.includes(ans));
+  const frames=B.f[ans],free=frames.map((_,i)=>i).filter(i=>!usedF.has(ans+i));
+  for(let t=0;t<40;t++){const fi=pick(r,free.length?free:frames.map((_,i)=>i)),s=expand(frames[fi],r);
+    if(!usedS.has(s)||t>30){usedF.add(ans+fi);usedS.add(s);return{txt:s,opts,ans:[ans],kind:ans}}}
+}
+/* O1 */
+const SUBJ={0:['Je'],1:['Tu'],2:['Il','Elle','On','Mon frère','Léa'],3:['Nous'],4:['Vous'],5:['Ils','Elles','Les enfants','Mes amis']};
+const V1=[['manger',['à la cantine','des pommes','trop vite']],['nager',['dans la piscine','le crawl','très vite']],['ranger',['la classe','les livres','les jouets']],['plonger',['dans la rivière','du plongeoir']],['changer',['de place','de chaussures']],['partager',['le goûter','les bonbons']],['voyager',['en train','chaque été']],['bouger',['beaucoup en récréation','sans arrêt']],['mélanger',['les couleurs','la pâte']],['charger',['la voiture','les valises']],['échanger',['des cartes','des billes']],['corriger',['la dictée','les erreurs']],['interroger',['le témoin','la classe']],['longer',['la rivière','le canal']],['arranger',['les fleurs','le bouquet']],['encourager',['les joueurs','l\'équipe']],['rédiger',['une lettre','un poème']],['déménager',['en juillet','à Lyon']],['patauger',['dans la boue','dans les flaques']],['diriger',['l\'orchestre','le groupe']],['aménager',['le jardin','le grenier']]];
+const V1g=[['naviguer',['sur la mer','sur le lac']],['conjuguer',['les verbes','le verbe être']],['distinguer',['les couleurs','les deux jumeaux']],['élaguer',['les arbres','la haie']],['zigzaguer',['entre les plots','dans la cour']],['fatiguer',['vite','en fin de journée']],['intriguer',['les voisins','la classe']]];
+const vow=s=>/^[aeiouyéèêàâîïôûh]/i.test(s);
+function subjHTML(S,verb){return S==='Je'&&vow(verb)?"J'":S+' '}
+function o1(kind,r,usedS,usedF=new Set()){
+  for(let t=0;t<50;t++){
+    const g=kind==='gue';const [inf,cs]=pick(r,g?V1g:V1);
+    const p=kind==='geons'?3:g?pick(r,[0,1,2,3,5]):pick(r,[0,1,2,4,5]);
+    const S=pick(r,SUBJ[p]),st=inf.slice(0,-2),E=['e','es','e','ons','ez','ent'][p];
+    const form=(p===3&&!g)?st+'eons':st+E;
+    const txt=`${subjHTML(S,form)}___ <span class="inf">(${inf})</span> ${pick(r,cs)}.`;
+    if((!usedS.has(txt)&&!usedF.has(inf))||t>40){usedS.add(txt);usedF.add(inf);return{txt:txt.replace("J' ___","J'___"),ans:[form],kind:p===3&&!g?'geons':g?'gue':'reg',kb:true}}}
+}
+/* O2 */
+const V2y=[['nettoyer','la table'],['envoyer','une carte postale'],['employer','des mots précis'],['essuyer','la vaisselle'],['appuyer','sur le bouton'],['payer','les courses'],['balayer','la cour'],['essayer','un nouveau jeu'],['tutoyer','les voisins']];
+const V2d=[['appeler','le chien'],['épeler','son prénom'],['jeter','les papiers à la poubelle'],['feuilleter','un album'],['renouveler','l\'abonnement'],['ficeler','le paquet'],['étiqueter','les bocaux']];
+const V2g=[['acheter','du pain'],['peler','une orange'],['modeler','une figurine en argile']];
+function o2(kind,r,usedS,usedF=new Set()){
+  for(let t=0;t<50;t++){
+    let inf,c,p,ans;
+    if(kind==='yi'||kind==='yk'){[inf,c]=pick(r,V2y);p=kind==='yk'?pick(r,[3,4]):pick(r,[0,1,2,5]);const st=inf.slice(0,-3),E=['e','es','e','ons','ez','ent'][p];
+      if(kind==='yk')ans=[st+'y'+E];else{ans=[st+'i'+E];if(/ay$/.test(inf.slice(0,-2)))ans.push(st+'y'+E)}}
+    else if(kind==='dbl'||kind==='sgl'){[inf,c]=pick(r,V2d);p=kind==='sgl'?pick(r,[3,4]):pick(r,[0,1,2,5]);const b=inf.slice(0,-2),E=['e','es','e','ons','ez','ent'][p];ans=[kind==='dbl'?b+b.slice(-1)+E:b+E]}
+    else{[inf,c]=pick(r,V2g);p=pick(r,[0,1,2,5]);const b=inf.slice(0,-2),E=['e','es','e','ons','ez','ent'][p];const i=b.lastIndexOf('e');ans=[b.slice(0,i)+'è'+b.slice(i+1)+E]}
+    const S=pick(r,SUBJ[p]);const txt=`${subjHTML(S,ans[0])}___ <span class="inf">(${inf})</span> ${c}.`.replace("J' ___","J'___");
+    if((!usedS.has(txt)&&!usedF.has(inf))||t>40){usedS.add(txt);usedF.add(inf);return{txt,ans,kind,kb:true}}}
+}
+/* O9 */
+const N9={aux:[['cheval','chevaux'],['journal','journaux'],['animal','animaux'],['canal','canaux'],['hôpital','hôpitaux'],['métal','métaux'],['signal','signaux'],['tribunal','tribunaux'],['cristal','cristaux'],['bocal','bocaux'],['local','locaux'],['mal','maux'],['arsenal','arsenaux'],['général','généraux']],
+ als:[['bal','bals'],['festival','festivals'],['carnaval','carnavals'],['chacal','chacals'],['récital','récitals']],
+ eaux:[['bateau','bateaux'],['chapeau','chapeaux'],['gâteau','gâteaux'],['oiseau','oiseaux'],['château','châteaux'],['cadeau','cadeaux'],['rideau','rideaux'],['couteau','couteaux'],['manteau','manteaux'],['drapeau','drapeaux'],['tableau','tableaux'],['pinceau','pinceaux'],['ruisseau','ruisseaux'],['chameau','chameaux'],['agneau','agneaux'],['taureau','taureaux'],['poireau','poireaux'],['berceau','berceaux']],
+ eux:[['jeu','jeux'],['cheveu','cheveux'],['feu','feux'],['neveu','neveux'],['lieu','lieux'],['vœu','vœux'],['enjeu','enjeux'],['aveu','aveux'],['milieu','milieux'],['essieu','essieux']],
+ eus:[['pneu','pneus'],['émeu','émeus']],
+ ous:[['clou','clous'],['trou','trous'],['cou','cous'],['kangourou','kangourous'],['verrou','verrous'],['sou','sous'],['matou','matous'],['bisou','bisous'],['voyou','voyous'],['coucou','coucous'],['tatou','tatous']],
+ oux:[['bijou','bijoux'],['caillou','cailloux'],['chou','choux'],['genou','genoux'],['hibou','hiboux'],['joujou','joujoux'],['pou','poux']]};
+const A9={aux:[['normal','normaux'],['national','nationaux'],['amical','amicaux'],['spécial','spéciaux'],['royal','royaux'],['égal','égaux'],['original','originaux'],['génial','géniaux']],
+ als:[['banal','banals'],['natal','natals'],['naval','navals'],['fatal','fatals']],eaux:[['beau','beaux'],['nouveau','nouveaux'],['jumeau','jumeaux']],eus:[['bleu','bleus']]};
+function o9(kind,r,usedS,usedF=new Set()){
+  for(let t=0;t<100;t++){
+    let adj=false,k=kind;
+    if(kind==='adj'){k=pick(r,['aux','aux','eaux']);adj=true}
+    if(kind==='exc'){k=pick(r,['als','eus']);adj=r()<.35}
+    const pool=adj?A9[k]:N9[k];const [s,p]=pick(r,pool);
+    const art=vow(s)&&!/^h/.test(s)?"un ":'un ';
+    const txt=adj?`Il est ${s}. → Ils sont ___ .`:`${art}${s} → des ___`;
+    if((!usedS.has(txt)&&!usedF.has(s))||(t>40&&!usedF.has(s))||t>95){usedS.add(txt);usedF.add(s);return{txt,ans:[p],kind:k,kb:true}}}
+}
+const PLAN={O1:['geons','geons','geons','geons','gue','gue','reg','reg','reg','reg'],O2:['yi','yi','yi','yk','dbl','dbl','dbl','sgl','grave','yi|dbl'],O9:['aux','aux','eaux','eaux','eux','ous','oux','adj','adj','exc']};
+function makeItems(code,r,usedS,n=10,planOverride){
+  const usedF=new Set();let plan=planOverride||(HB[code]?HB[code].plan:PLAN[code]);
+  if(n!==plan.length){plan=range(n).map(i=>plan[Math.floor(r()*plan.length)])}
+  return shuffle(r,plan).map(a=>{a=a.includes('|')?pick(r,a.split('|')):a;
+    if(code==='O1')return o1(a,r,usedS,usedF);if(code==='O2')return o2(a,r,usedS,usedF);if(code==='O9')return o9(a,r,usedS,usedF);
+    if(code==='O3')a=pick(r,HB.O3.pairs[a]);return homItem(code,a,r,usedF,usedS)});
+}
+
+/* ================= LEÇONS ================= */
+const COL={O1:'#f3722c',O2:'#e85d75',O3:'#4361ee',O4:'#2a9d8f',O5:'#7b2cbf',O6:'#0096c7',O7:'#d6336c',O8:'#5a8f00',O9:'#c77d00'};
+const LES={
+O1:`<h3>La règle</h3><div class="rule">Les verbes en <b>-ger</b> (manger, nager, ranger…) et en <b>-guer</b> (naviguer, conjuguer…) se conjuguent au présent comme <i>chanter</i> : -e, -es, -e, -ons, -ez, -ent.</div>
+<h3>Attention à « nous »</h3><div class="scroll"><table class="t"><tr><th>manger</th><th>naviguer</th></tr><tr><td>je mange<br>tu manges<br>il mange<br>nous mang<u>e</u>ons<br>vous mangez<br>ils mangent</td><td>je navig<u>u</u>e<br>tu navig<u>u</u>es<br>il navig<u>u</u>e<br>nous navig<u>u</u>ons<br>vous navig<u>u</u>ez<br>ils navig<u>u</u>ent</td></tr></table></div>
+<div class="tip"><b class="h">L'astuce</b><b>g + o</b> se lit [g] comme dans « gomme ». Pour garder le son [j] de manger, on ajoute un <b>e</b> : nous mang<u>e</u>ons, nous nag<u>e</u>ons.<br>Les verbes en <b>-guer</b> gardent toujours leur <b>u</b>.</div>
+<h3>Exemples</h3><ul class="ex"><li>Nous partag<u>e</u>ons le goûter.</li><li>Nous voyag<u>e</u>ons en train.</li><li>Tu conjug<u>u</u>es le verbe être.</li><li>Ils navig<u>u</u>ent sur le lac.</li></ul>`,
+O2:`<h3>Les verbes en -yer</h3><div class="rule">Le <b>y</b> devient <b>i</b> devant un e muet (-e, -es, -ent) : je netto<u>i</u>e, tu netto<u>i</u>es, ils netto<u>i</u>ent.<br>Mais on garde le <b>y</b> devant -ons et -ez : nous netto<u>y</u>ons, vous netto<u>y</u>ez.<br>Pour <i>payer, essayer, balayer</i>, les deux sont justes : je paie <b>ou</b> je paye.</div>
+<h3>Les verbes en -eler et -eter</h3><div class="rule">La consonne <b>double</b> devant un e muet : j'appe<u>ll</u>e, tu je<u>tt</u>es, ils appe<u>ll</u>ent.<br>Mais pas devant -ons et -ez : nous appelons, vous jetez.</div>
+<div class="tip"><b class="h">Les exceptions à retenir</b><b>acheter, geler, peler, modeler</b> ne doublent pas : ils prennent un <b>accent grave</b>. J'ach<u>è</u>te, il g<u>è</u>le, je p<u>è</u>le, tu mod<u>è</u>les.</div>
+<div class="tip"><b class="h">L'astuce</b>Devant <b>-e, -es, -ent</b>, le verbe change. Devant <b>-ons, -ez</b>, il ne change pas.</div>
+<h3>Exemples</h3><ul class="ex"><li>J'essu<u>i</u>e la vaisselle. — Nous essu<u>y</u>ons la vaisselle.</li><li>Il appe<u>ll</u>e son chien. — Vous appelez votre chien.</li><li>Je je<u>tt</u>e les papiers. — Nous jetons les papiers.</li><li>Tu ach<u>è</u>tes du pain.</li></ul>`,
+O3:`<h3>La règle</h3><p>Ces mots se prononcent pareil, mais ne s'écrivent pas pareil. Pour choisir, je <b>remplace</b> le mot.</p>
+<div class="scroll"><table class="t"><tr><th>Mot</th><th>Ce que c'est</th><th>L'astuce</th><th>Exemple</th></tr>
+<tr><td><b>a</b></td><td>verbe avoir</td><td>je peux dire <b>avait</b></td><td>Il <u>a</u> un chien.</td></tr>
+<tr><td><b>à</b></td><td>petit mot invariable</td><td>je ne peux pas dire avait</td><td>Il va <u>à</u> la piscine.</td></tr>
+<tr><td><b>et</b></td><td>mot de liaison</td><td>je peux dire <b>et puis</b></td><td>Le chat <u>et</u> le chien.</td></tr>
+<tr><td><b>est</b></td><td>verbe être</td><td>je peux dire <b>était</b></td><td>Le ciel <u>est</u> bleu.</td></tr>
+<tr><td><b>on</b></td><td>pronom</td><td>je peux dire <b>il</b></td><td><u>On</u> joue au ballon.</td></tr>
+<tr><td><b>ont</b></td><td>verbe avoir</td><td>je peux dire <b>avaient</b></td><td>Ils <u>ont</u> faim.</td></tr>
+<tr><td><b>son</b></td><td>déterminant (à lui, à elle)</td><td>je peux dire <b>mon</b></td><td>Il range <u>son</u> sac.</td></tr>
+<tr><td><b>sont</b></td><td>verbe être</td><td>je peux dire <b>étaient</b></td><td>Ils <u>sont</u> partis.</td></tr></table></div>
+<div class="tip"><b class="h">L'astuce</b>Je lis la phrase avec le mot de remplacement. Si la phrase a du sens, j'ai trouvé !<br>Il ___ un vélo → Il <b>avait</b> un vélo ✓ → Il <u>a</u> un vélo.</div>`,
+O4:`<h3>La règle</h3><div class="scroll"><table class="t"><tr><th>Mot</th><th>Ce qu'il veut dire</th><th>L'astuce</th></tr><tr><td><b>ou</b></td><td>un choix entre deux choses</td><td>je peux dire <b>ou bien</b></td></tr><tr><td><b>où</b></td><td>un lieu ou un moment</td><td>il répond à la question « où ? » ou « quand ? »</td></tr></table></div>
+<div class="tip"><b class="h">L'astuce</b>Je remplace par <b>ou bien</b>. Si ça marche, j'écris <b>ou</b> sans accent. Sinon, j'écris <b>où</b>.</div>
+<h3>Exemples</h3><ul class="ex"><li>Veux-tu du lait <u>ou</u> du jus ? (ou bien du jus ✓)</li><li><u>Où</u> vas-tu ce soir ? (un lieu)</li><li>La ville <u>où</u> j'habite est calme.</li><li>Le jour <u>où</u> il a neigé… (un moment)</li></ul>`,
+O5:`<h3>La règle</h3><div class="scroll"><table class="t"><tr><th>Mot</th><th>Où le trouve-t-on ?</th><th>L'astuce</th></tr><tr><td><b>ce</b></td><td>devant un nom, ou pour dire « cela »</td><td>je peux dire <b>cette</b> ou <b>cela</b></td></tr><tr><td><b>se</b></td><td>devant un verbe</td><td>je peux dire <b>me</b> en changeant la personne</td></tr></table></div>
+<div class="tip"><b class="h">L'astuce</b>Il ___ lave → Je <b>me</b> lave ✓ → Il <u>se</u> lave.<br>___ chien → <b>cette</b> chienne ✓ → <u>ce</u> chien.</div>
+<h3>Exemples</h3><ul class="ex"><li><u>Ce</u> livre est passionnant.</li><li>Je comprends <u>ce</u> que tu dis.</li><li>Le chat <u>se</u> cache sous le lit.</li><li>Mes amis <u>se</u> sont amusés.</li></ul>`,
+O6:`<h3>La règle</h3><div class="scroll"><table class="t"><tr><th>Mot</th><th>Ce qu'il veut dire</th><th>Au singulier</th></tr><tr><td><b>ces</b></td><td>on montre : ces fleurs-<b>là</b></td><td>ce, cet, cette</td></tr><tr><td><b>ses</b></td><td>à lui, à elle : les siens, les siennes</td><td>son, sa</td></tr></table></div>
+<div class="tip"><b class="h">L'astuce</b>Je mets la phrase au singulier.<br>Léo range ___ jouets → Léo range <b>son</b> jouet ✓ → <u>ses</u> jouets.<br>Regarde ___ nuages → Regarde <b>ce</b> nuage ✓ → <u>ces</u> nuages.</div>
+<h3>Exemples</h3><ul class="ex"><li><u>Ces</u> pommes sont mûres.</li><li>Tu vois <u>ces</u> enfants là-bas ?</li><li>Le chat lèche <u>ses</u> pattes.</li><li>Julie invite <u>ses</u> amies.</li></ul>`,
+O7:`<h3>La règle</h3><div class="scroll"><table class="t"><tr><th>Mot</th><th>Ce que c'est</th><th>L'astuce</th><th>Exemple</th></tr>
+<tr><td><b>c'est</b></td><td>cela + est</td><td>je peux dire <b>cela est</b></td><td><u>C'est</u> mon ami.</td></tr>
+<tr><td><b>s'est</b></td><td>se + est, devant un verbe</td><td>je peux dire <b>je me suis</b></td><td>Il <u>s'est</u> levé.</td></tr>
+<tr><td><b>sais</b></td><td>verbe savoir</td><td>avec <b>je</b> ou <b>tu</b></td><td>Je <u>sais</u> nager.</td></tr>
+<tr><td><b>sait</b></td><td>verbe savoir</td><td>avec <b>il, elle, on</b></td><td>Elle <u>sait</u> lire.</td></tr></table></div>
+<div class="tip"><b class="h">L'astuce</b>Devant un verbe comme <i>levé, caché, blessé</i> → <b>s'est</b> (il s'est caché → je me suis caché).<br>Si je peux dire « je sais » ou « il sait », c'est le verbe <b>savoir</b> : je regarde qui fait l'action.</div>`,
+O8:`<h3>La règle</h3><div class="scroll"><table class="t"><tr><th>Mot</th><th>Ce que c'est</th><th>L'astuce</th><th>Exemple</th></tr>
+<tr><td><b>la</b></td><td>devant un nom ou devant un verbe</td><td>je peux dire <b>une</b> ou <b>le</b></td><td>Je ferme <u>la</u> porte.</td></tr>
+<tr><td><b>l'a</b></td><td>l' + verbe avoir (il, elle, on)</td><td>je peux dire <b>l'avait</b></td><td>Le ballon, il <u>l'a</u> perdu.</td></tr>
+<tr><td><b>l'as</b></td><td>l' + verbe avoir (tu)</td><td>je peux dire <b>l'avais</b></td><td>Tu <u>l'as</u> vu ?</td></tr>
+<tr><td><b>là</b></td><td>un lieu</td><td>je peux dire <b>ici</b></td><td>Pose ton sac <u>là</u>.</td></tr></table></div>
+<div class="tip"><b class="h">L'astuce</b>J'essaie dans l'ordre : <b>ici</b> → là ; <b>l'avait</b> → l'a ; <b>l'avais</b> (avec tu) → l'as ; sinon → la.</div>`,
+O9:`<h3>La règle générale</h3><div class="rule">Au pluriel, on ajoute en général un <b>s</b>. Mais certains mots prennent un <b>x</b>.</div>
+<div class="scroll"><table class="t"><tr><th>Le mot finit par…</th><th>Au pluriel</th><th>Les exceptions</th></tr>
+<tr><td><b>-al</b> : un cheval</td><td><b>-aux</b> : des chevaux</td><td>bal, carnaval, chacal, festival, récital, régal ; banal, fatal, natal, naval → <b>-als</b></td></tr>
+<tr><td><b>-eau</b> : un bateau</td><td><b>-eaux</b> : des bateaux</td><td>aucune ! (beau → beaux)</td></tr>
+<tr><td><b>-eu</b> : un jeu</td><td><b>-eux</b> : des jeux</td><td>pneu, émeu, bleu → <b>-eus</b></td></tr>
+<tr><td><b>-ou</b> : un clou</td><td><b>-ous</b> : des clous</td><td>bijou, caillou, chou, genou, hibou, joujou, pou → <b>-oux</b></td></tr></table></div>
+<div class="tip"><b class="h">L'astuce pour les 7 mots en -oux</b>« Viens, mon <b>chou</b>, mon <b>bijou</b>, mon <b>joujou</b>, sur mes <b>genoux</b>, jeter des <b>cailloux</b> à ce <b>hibou</b> plein de <b>poux</b> ! »</div>
+<h3>Exemples</h3><ul class="ex"><li>un journal → des journ<u>aux</u> · un festival → des festiv<u>als</u></li><li>un château → des chât<u>eaux</u> · un cheveu → des chev<u>eux</u></li><li>un trou → des tr<u>ous</u> · un genou → des gen<u>oux</u></li></ul>`};
+
+/* ================= DONNÉES ÉLÈVE ================= */
+const KEY='ile-aux-mots-O1-O9-v1';
+let D={u:{}};try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.u)D=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const who=null;
+const U=()=>{const k=who||'invite';return D.u[k]||(D.u[k]={stars:0,c:{}})};
+const CC=c=>{const u=U();return u.c[c]||(u.c[c]={h:[],used:[],passed:false,stars:0})};
+const TRAIN_N=15,EVAL_N=10;
+
+/* ================= OUTILS AFFICHAGE ================= */
+const STAR=(fill='var(--gold)')=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${fill}" stroke="#e09600" stroke-width="1" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1 6.1 20.3l1.3-6.5L2.5 9.3l6.6-.8z"/></svg>`;
+const MEDAL=`<svg class="medal" viewBox="0 0 60 60" aria-label="Prêt pour la classe"><path d="M20 2h8l4 16-8 3zM40 2h-8l-4 16 8 3z" fill="#e85d75"/><circle cx="30" cy="38" r="18" fill="#ffb703" stroke="#e09600" stroke-width="3"/><path d="M22 38l6 6 11-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const PRAISE=['Bravo !','Super !','Excellent !','Bien vu !','Parfait !','Génial !','Tu as l\'œil !','Exactement !'];
+const KBR=[['a','z','e','r','t','y','u','i','o','p'],['q','s','d','f','g','h','j','k','l','m'],['w','x','c','v','b','n','œ'],['é','è','ê','à','â','ù','û','ç','ë','ï','î','ô']];
+const kbHTML=()=>`<div class="kb">${KBR.map((row,i)=>`<div class="kr">${row.map(k=>`<button class="k ${i===3?'acc':''}" data-act="k" data-k="${k}">${k}</button>`).join('')}${i===2?'<button class="k w" data-act="k" data-k="del">⌫ Effacer</button>':''}</div>`).join('')}</div>`;
+function sentHTML(x,val,st){let v=val||'';const atStart=/^___/.test(x.txt);if(atStart&&v)v=cap(v);return x.txt.replace('___',`<span class="blank ${st||''}">${v?esc(v):'&nbsp;'}</span>`)}
+const isOK=(x,v)=>x.ans.some(a=>norm(a)===norm(v));
+
+/* génère n phrases jamais vues par cet élève (tant que la banque le permet) */
+function newItems(c,n){
+  const cc=CC(c);let used=new Set(cc.used);
+  const base=HB[c]?HB[c].plan:PLAN[c];let plan=[];while(plan.length<n)plan=plan.concat(shuffle(Math.random,base));plan=plan.slice(0,n);
+  const r=rngFrom(`${c}|${who}|${Date.now()}|${Math.random()}`);
+  const probe=new Set(used);let items=makeItems(c,r,probe,n,plan);
+  const fresh=items.filter(x=>!used.has(x.txt)).length;
+  if(fresh<n){used=new Set();const p2=new Set();items=makeItems(c,r,p2,n,plan);cc.used=[]}
+  cc.used=[...new Set([...cc.used,...items.map(x=>x.txt)])].slice(-400);save();return items;
+}
+
+/* ================= ÉTAT ================= */
+let view='home',comp=null,tab='L',S=null;
+const stage=document.getElementById('stage');
+
+function renderHeader(){const u=U();document.getElementById('hr').innerHTML=`<span class="pill">${STAR()} ${u.stars} étoile${u.stars>1?'s':''}</span>`}
+
+function viewHome(){const u=U();return `<div class="hero"><div><h2>Bienvenue sur l'île aux mots ! Choisis ton île</h2><p>Lis la leçon, entraîne-toi pour gagner des étoiles, puis évalue-toi.</p></div></div>
+<div class="islands">${COMPS.map(([c,t])=>{const cc=u.c[c];return `<button class="isl" style="--c:${COL[c]}" data-act="open" data-c="${c}">${cc&&cc.passed?MEDAL:''}<span class="code">${c}</span><span class="tt">${t}</span><span class="meta">${cc&&(cc.stars||cc.h.length)?`${STAR()} ${cc.stars} étoile${cc.stars>1?'s':''} · ${cc.h.length} séance${cc.h.length>1?'s':''}`:'À découvrir !'}</span></button>`}).join('')}</div>`}
+
+function chartHTML(c){const h=CC(c).h.slice(-12);
+  if(!h.length)return `<div class="chart"><h3>Mes progrès</h3><p class="empty">Ton graphique apparaîtra ici après ton premier entraînement.</p></div>`;
+  const allT=CC(c).h;let offT=allT.slice(0,-12).filter(x=>x.t==='T').length,offE=allT.slice(0,-12).filter(x=>x.t==='E').length;
+  const labs=h.map(x=>x.t==='T'?'Entr. '+(++offT):'Éval. '+(++offE));
+  return `<div class="chart"><h3>Mes progrès</h3><div class="lg"><span><b style="background:var(--c)"></b>Entraînement (sur 15)</span><span><b style="background:var(--gold)"></b>Je m'évalue (sur 10)</span></div>
+  <div class="bars">${h.map(x=>`<div class="bc"><span class="v">${x.g}/${x.n}</span><div class="b ${x.t==='E'?'ev':''}" style="height:${Math.max(3,x.g/x.n*85)}%"></div></div>`).join('')}</div>
+  <div class="bl">${labs.map(l=>`<span>${l}</span>`).join('')}</div></div>`}
+
+function viewComp(){
+  const c=CM[comp];
+  let h=`<div class="chead" style="--c:${COL[comp]}"><button class="back" data-act="home">← Les îles</button><span class="code">${comp}</span><h2>${c.t}</h2></div>
+  <div class="tabs" style="--c:${COL[comp]}">${[['L','Leçon'],['T','Entraînement'],['E',"Je m'évalue"]].map(([k,l],i)=>`<button class="tab ${tab===k?'on':''}" data-act="tab" data-t="${k}"><span class="n">${i+1}</span>${l}</button>`).join('')}</div>
+  <div class="panel" style="--c:${COL[comp]}">`;
+  if(tab==='L')h+=`<div class="lesson">${LES[comp]}</div><div class="goto"><button class="go" data-act="tab" data-t="T">J'ai lu la leçon : je m'entraîne →</button></div>`;
+  else if(!S||S.kind!==tab)h+=startHTML();
+  else h+=S.done?endHTML():runHTML();
+  return h+'</div>';
+}
+function startHTML(){
+  const cc=CC(comp),nT=cc.h.filter(x=>x.t==='T').length;
+  if(tab==='T')return `<div class="start"><p class="f" style="font-size:28px;margin:0">Entraînement n° ${nT+1}</p><p>${TRAIN_N} phrases. Chaque bonne réponse te fait gagner une étoile ${STAR().replace('<svg','<svg style="width:26px;height:26px;vertical-align:-5px"')}.<br>Si tu te trompes, tu vois la bonne réponse et l'astuce.</p><div class="actions"><button class="go" data-act="begin">C'est parti !</button></div></div>${chartHTML(comp)}`;
+  return `<div class="start"><p class="f" style="font-size:28px;margin:0">Je m'évalue</p><p>${EVAL_N} phrases, sans aide. La correction arrive à la fin.<br>${nT?'':'<b>Conseil :</b> fais d\'abord un entraînement !'}</p><div class="actions"><button class="go" data-act="begin">Je commence</button></div></div>${chartHTML(comp)}`;
+}
+function runHTML(){
+  const x=S.items[S.i],n=S.items.length,v=S.cur;
+  let h=`<div class="bar1"><span class="f" style="font-size:22px">${S.kind==='T'?'Entraînement':"Je m'évalue"} · phrase ${S.i+1} sur ${n}</span>${S.kind==='T'?`<span class="pill" style="background:light-dark(#fff3cf,#3a2f0c);color:inherit">${STAR()} ${S.ok.filter(Boolean).length}</span>`:''}</div>
+  <div class="dots">${S.items.map((_,k)=>`<i class="${k<S.i||(k===S.i&&S.checked)?(S.kind==='T'?(S.ok[k]?'ok':'ko'):'done'):k===S.i?'cur':''}"></i>`).join('')}</div>
+  <p class="cons">${x.kb?'Écris le mot qui manque avec le clavier.':'Touche le mot qui convient.'}</p>
+  <div class="sent">${sentHTML(x,v,S.checked?(S.ok[S.i]?'ok':'ko'):'')}</div>`;
+  if(!S.checked){
+    if(x.kb)h+=kbHTML();else h+=`<div class="labels">${x.opts.map(o=>`<button class="lab ${v===o?'sel':''}" data-act="lab" data-o="${esc(o)}">${o}</button>`).join('')}</div>`;
+    h+=`<div class="actions"><button class="go" data-act="check" ${v?'':'disabled'}>${S.kind==='T'?'Vérifier':(S.i===n-1?'Terminer':'Valider →')}</button></div>`;
+  }else{
+    const ok=S.ok[S.i];
+    h+=ok?`<div class="fb ok"><span class="starpop">${STAR()}</span>${S.praise} +1 étoile</div>`
+      :`<div class="fb ko">Pas tout à fait : il fallait écrire <b>« ${esc(x.ans[0])} »</b>.<small>${JUST[x.kind]?'Astuce : '+JUST[x.kind]+'.':''}</small></div>`;
+    h+=`<div class="actions"><button class="go" data-act="next">${S.i===n-1?'Voir mon résultat':'Phrase suivante →'}</button></div>`;
+  }
+  return h;
+}
+function endHTML(){
+  const g=S.ok.filter(Boolean).length,n=S.items.length;let top='',msg='',msg2='',btns='';
+  if(S.kind==='T'){
+    top=`<div class="big">${g}<small> / ${n}</small></div><div class="stars">${range(g).map(()=>STAR()).join('')}</div>`;
+    if(g>=13){msg=`Super travail ! Tu as gagné ${g} étoiles.`;msg2="Tu es prêt(e) : clique sur « Je m'évalue » pour montrer tout ce que tu sais faire.";btns=`<button class="go" data-act="tab" data-t="E">Je m'évalue →</button><button class="go alt" data-act="begin">Encore un entraînement</button>`}
+    else if(g>=10){msg=`Tu y es presque ! ${g} étoiles gagnées.`;msg2="Relis l'astuce de la leçon, puis refais un entraînement : de nouvelles phrases t'attendent.";btns=`<button class="go" data-act="begin">Nouvel entraînement</button><button class="go alt" data-act="tab" data-t="L">Relire la leçon</button>`}
+    else{msg=`Chaque essai te fait progresser : ${g} étoile${g>1?'s':''} gagnée${g>1?'s':''} !`;msg2="Relis la leçon tranquillement, regarde bien les exemples, puis réessaie avec de nouvelles phrases.";btns=`<button class="go" data-act="tab" data-t="L">Relire la leçon</button><button class="go alt" data-act="begin">Nouvel entraînement</button>`}
+  }else{
+    top=g>=9?`<svg class="medalbig" viewBox="0 0 60 60">${MEDAL.replace(/<svg[^>]*>|<\/svg>/g,'')}</svg>`:'';
+    top+=`<div class="big">${g}<small> / ${n}</small></div>`;
+    if(g>=9){msg="Bravo, tu as compris !";msg2="Tu peux passer la compétence en classe. Tu peux le dire à ta maîtresse.";btns=`<button class="go" data-act="home">Choisir une autre île</button>`}
+    else if(g>=6){msg="C'est bien parti, tu progresses !";msg2="Encore un ou deux entraînements, et tu seras prêt(e) pour réussir.";btns=`<button class="go" data-act="tab" data-t="T">Je m'entraîne encore</button><button class="go alt" data-act="tab" data-t="L">Relire la leçon</button>`}
+    else{msg="Pas de panique : on apprend en se trompant !";msg2="Retourne lire la leçon, puis entraîne-toi : tu vas y arriver.";btns=`<button class="go" data-act="tab" data-t="L">Relire la leçon</button><button class="go alt" data-act="tab" data-t="T">Je m'entraîne</button>`}
+  }
+  const recap=S.kind==='E'?`<ol class="recap">${S.items.map((x,k)=>`<li><span class="${S.ok[k]?'g':'b'}">${S.ok[k]?'✓':'✗'}</span><span>${sentHTML(x,x.ans[0],S.ok[k]?'ok':'ko')}${S.ok[k]?'':` <span class="inf">(tu as écrit : ${esc(S.ans[k]||'—')})</span>`}</span></li>`).join('')}</ol>`:'';
+  return `<div class="end">${top}<p class="msg">${msg}</p><p class="msg2">${msg2}</p><div class="actions">${btns}</div>${recap}</div>${chartHTML(comp)}`;
+}
+
+/* ================= RENDU ================= */
+function render(){renderHeader();stage.innerHTML=view==='home'?viewHome():viewComp()}
+
+/* ================= ACTIONS ================= */
+function begin(){S={kind:tab,items:newItems(comp,tab==='T'?TRAIN_N:EVAL_N),i:0,cur:'',ok:[],ans:[],checked:false,done:false};render();window.scrollTo(0,0)}
+function finish(){S.done=true;const g=S.ok.filter(Boolean).length,cc=CC(comp);cc.h.push({t:S.kind,g,n:S.items.length,d:new Date().toLocaleDateString('fr-FR')});if(S.kind==='E'&&g>=9)cc.passed=true;save()}
+function typeK(k){if(!S||S.done||S.checked)return;const x=S.items[S.i];if(!x.kb)return;S.cur=k==='del'?S.cur.slice(0,-1):(S.cur.length<24?S.cur+k:S.cur);render()}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='home'){view='home';S=null;return render()}
+  if(a==='open'){comp=el.dataset.c;tab='L';S=null;view='comp';window.scrollTo(0,0);return render()}
+  if(a==='tab'){tab=el.dataset.t;if(S&&(S.done||S.kind!==tab))S=null;window.scrollTo(0,0);return render()}
+  if(a==='begin')return begin();
+  if(!S)return;const x=S.items[S.i];
+  if(a==='k')return typeK(el.dataset.k);
+  if(a==='lab'){if(S.checked)return;S.cur=el.dataset.o;return render()}
+  if(a==='check'){if(!S.cur)return;const ok=isOK(x,S.cur);S.ok[S.i]=ok;S.ans[S.i]=S.cur;
+    if(S.kind==='T'){S.checked=true;if(ok){S.praise=pick(Math.random,PRAISE);U().stars++;CC(comp).stars++;save()}return render()}
+    S.cur='';if(S.i<S.items.length-1)S.i++;else finish();return render()}
+  if(a==='next'){S.checked=false;S.cur='';if(S.i<S.items.length-1)S.i++;else finish();window.scrollTo(0,0);return render()}
+});
+document.addEventListener('keydown',e=>{if(!S||S.done)return;const x=S.items[S.i];
+  if(e.key==='Enter'){const b=stage.querySelector('[data-act=check]:not([disabled]),[data-act=next]');if(b){e.preventDefault();b.click()}return}
+  if(!x.kb||S.checked)return;
+  if(e.key==='Backspace'){e.preventDefault();typeK('del')}
+  else if(e.key.length===1&&/[a-zàâäéèêëîïôöùûüçœ'\- ]/i.test(e.key)){e.preventDefault();typeK(e.key.toLowerCase())}});
+window.__I={newItems,CC,get S(){return S}};
+render();
+}
+</script>
+</body>
+</html>
