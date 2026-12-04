@@ -10,7 +10,7 @@
 <style>
 /* VOICE: joyeux, encourageant, très clair pour une élève de CM2 qui a besoin de temps
 IDEA: une chasse au trésor : 4 clés du temps (argent avec aide, or sans aide) ouvrent un coffre
-PICTURE: le coffre et ses 4 serrures ; boîtes-heures à ouvrir, pendule à colorier, ligne du temps à sauts
+PICTURE: le coffre et ses 4 serrures ; horloges à remplir, pendule à colorier, ligne du temps à sauts
 COLOUR and TYPE: lagon turquoise, sable, corail, or ; Baloo 2 pour les titres et nombres, Nunito pour le texte
 LAYOUT: bandeau lagon avec onglets, une colonne de grandes cartes tactiles pour tablette */
 :root{--sea:#0a8f94;--sea2:#06666b;--sand:#fff5dc;--line:#f0dfb4;--ink:#1f2a30;--coral:#ff5f3f;--coral2:#d9431f;--gold:#ffc21a;--ok:#17834a;--ko:#c63a22;color-scheme:light}
@@ -158,6 +158,24 @@ details.parents li{margin:6px 0}
 .ovc{background:#fff;border-radius:24px;padding:22px;max-width:640px;width:100%;border:4px solid var(--gold);max-height:94vh;overflow:auto}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:16px;font:700 20px "Baloo 2",sans-serif;z-index:30;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);width:max-content;max-width:92vw;animation:pop .5s}
 .toast svg{width:70px;height:35px;flex:none}
+/* horloges à remplir */
+.faces{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:6px 0}
+.fc{text-align:center;width:124px}.fc.sm{width:92px}
+.face{width:100%;height:auto;display:block}
+.face .fl{font:800 24px "Baloo 2",sans-serif;fill:#7a4a00}
+.fcap{font:700 16px/1.2 "Baloo 2",sans-serif;margin-top:2px}
+.fc.pop{animation:pop .5s}
+.pc{font:800 18px "Baloo 2",sans-serif;border:0;border-radius:14px;min-height:54px;padding:8px 14px;background:var(--pc);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);margin:4px 8px 4px 0;cursor:pointer}
+.pc[data-p="60"]{color:#4a3200}
+.pc:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.chr{background:#f5f2ff;border-color:#c4b5fd}
+.barrow{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.bartop{border:3px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;text-align:center;font:800 20px "Baloo 2",sans-serif;padding:2px;margin-top:6px}
+.bb{min-width:76px;border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;font:700 16px/1.2 "Baloo 2",sans-serif}
+.bb.full{background:#ffe9a8;border:3px solid #e0a100}.bb.rest{background:#fff;border:3px dashed #13a99c}
+.bb b{font-size:21px}
+input.num.mini{width:2.6em;font-size:20px;min-height:42px;padding:2px}
+input.num.ok{border-color:var(--ok);background:#dff5e7}
 @media(max-width:700px){.saut{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:600px){.split,.clockwrap,.hero{grid-template-columns:1fr}.box{width:78px;height:78px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -175,11 +193,13 @@ details.parents li{margin:6px 0}
   </div>
   <nav aria-label="Onglets">
     <button data-view="home">Accueil</button>
-    <button data-view="learn">1. J'apprends</button>
-    <button data-view="memo">2. Aide-mémoire</button>
-    <button data-view="quiz">3. Quiz sans aide</button>
-    <button data-view="schema">4. Le schéma</button>
-    <button data-view="pb">5. Problèmes</button>
+    <button data-view="hm">1. Heures ↔ minutes</button>
+    <button data-view="ms">2. Minutes ↔ secondes</button>
+    <button data-view="qt">3. Quarts d'heure</button>
+    <button data-view="memo">4. Aide-mémoire</button>
+    <button data-view="quiz">5. Quiz</button>
+    <button data-view="schema">6. Le schéma</button>
+    <button data-view="pb">7. Problèmes</button>
   </nav>
 </header>
 <main></main>
@@ -200,9 +220,9 @@ try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o){S=Object.assign(
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 const KEYS=[
- {id:'h',nm:'Clé des heures',sub:'1 h = 60 min',how:'Argent : quiz mélangé avec aide. Or : quiz sans aide.'},
- {id:'s',nm:'Clé des secondes',sub:'1 min = 60 s',how:'Argent : quiz mélangé avec aide. Or : quiz sans aide.'},
- {id:'q',nm:"Clé des quarts d'heure",sub:'¼ h · ½ h · ¾ h',how:'Argent : quiz mélangé avec aide. Or : quiz sans aide.'},
+ {id:'h',nm:'Clé des heures',sub:'1 h = 60 min',how:'Argent : niveau 2 réussi (onglet 1) ou quiz avec aide. Or : quiz sans aide.'},
+ {id:'s',nm:'Clé des secondes',sub:'1 min = 60 s',how:'Argent : niveau 2 réussi (onglet 2) ou quiz avec aide. Or : quiz sans aide.'},
+ {id:'q',nm:"Clé des quarts d'heure",sub:'¼ h · ½ h · ¾ h',how:'Argent : quiz avec aide. Or : quiz sans aide.'},
  {id:'sc',nm:'Clé du schéma',sub:'Les problèmes de durée',how:'Argent : 2 exercices guidés du schéma. Or : 3 problèmes réussis de suite.'}
 ];
 const allGold=()=>KEYS.every(k=>S.keys[k.id].st===2);
@@ -228,7 +248,7 @@ function mkUp(u,total){const g=U[u].g,q=Math.floor(total/g),r=total%g;return{cat
 function mkQ(n){return{cat:'q',kind:'q',n,left:`${FR[n]} h`,ans:{t:'num',v:15*n,unit:'min'}}}
 function mkQr(n){return{cat:'q',kind:'qr',n,left:`${15*n} min`,ans:{t:'ch',v:FR[n],opts:['¼','½','¾'],unit:"d'heure"}}}
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const r10=()=>10*ri(1,5);
+const r10=()=>5*ri(1,11);
 const GEN={
  hd:()=>Math.random()<.3?mkDown('h',ri(1,4)):mkDown('h',ri(1,3),r10()),
  hu:()=>Math.random()<.35?mkUp('h',60*ri(2,4)):mkUp('h',60*ri(1,2)+r10()),
@@ -243,23 +263,13 @@ function quizSet(mode){const seen=new Set(),P=(k,n)=>pick(k,n,seen);
  ?shuffle([...P('sem',1),...P('hd',2),...P('hu',1),...P('sd',1),...P('su',1),...P('q',2)])
  :shuffle([...P('sem',1),...P('hd',2),...P('hu',1),...P('sd',2),...P('su',1),...P('q',2),...P('qr',1)])}
 const LESSONS=[
- {id:'sem',chip:'Échauffement : semaines et jours',title:'Les semaines et les jours',
-  intro:`<p class="big"><b>1 semaine = 7 jours</b> et <b>1 jour = 24 h</b>.</p><p>Touche une boîte pour l'ouvrir et voir ce qu'il y a dedans. Ajoute des boîtes avec les boutons.</p>`,
-  free:{t:'ex',u:'sem',boxes:1},items:[mkDown('sem',2),mkDown('sem',4),mkDown('sem',3),mkDown('j',2)]},
- {id:'h',chip:'Heures → minutes',title:'Des heures aux minutes',
-  intro:`<p class="big"><b>1 heure = 60 minutes.</b> Une boîte-heure contient 6 barres de 10 minutes.</p><p class="warn">Attention : 1 h, ce n'est pas 100 min ! Pour 2 h 10 min, on ouvre 2 boîtes : 60 + 60 + 10 = 130 min.</p>`,
-  free:{t:'ex',u:'h',boxes:1},items:[mkDown('h',2),mkDown('h',1,30),mkDown('h',2,10),mkDown('h',3)]},
- {id:'s',chip:'Minutes → secondes',title:'Des minutes aux secondes',
-  intro:`<p class="big"><b>1 minute = 60 secondes.</b> C'est comme pour les heures : une boîte-minute contient 6 barres de 10 secondes.</p><p class="warn">Pour 4 min 20 s : 60 + 60 + 60 + 60 + 20 = 260 s.</p>`,
-  free:{t:'ex',u:'s',boxes:1},items:[mkDown('s',2),mkDown('s',4,20),mkDown('s',1,30),mkDown('s',3)]},
- {id:'inv',chip:"Dans l'autre sens",title:"Dans l'autre sens : je fais des paquets de 60",
-  intro:`<p class="big">Pour passer des secondes aux minutes (ou des minutes aux heures), je <b>range</b> les barres dans des boîtes de 60.</p><p>Chaque boîte pleine = 1 minute (ou 1 heure). Le nombre devient <b>plus petit</b> : 180 s = 3 min.</p>`,
-  free:{t:'ex',u:'s',bars:12},items:[mkUp('s',180),mkUp('h',120),mkUp('h',90),mkUp('s',150)]},
  {id:'q',chip:"Les quarts d'heure",title:"Les quarts d'heure",
   intro:`<p class="big">La grande aiguille fait le tour de la pendule en <b>1 heure = 60 minutes</b>. On coupe la pendule en 4 parts égales : chaque part est <b>un quart d'heure = 15 min</b>.</p><p class="warn">Attention : le chiffre écrit sur la pendule n'est pas le nombre de minutes. Le 3 veut dire 15 min, le 6 veut dire 30 min, le 9 veut dire 45 min.</p>`,
-  free:{t:'cl'},items:[mkQ(1),mkQ(2),mkQ(3),mkQr(3)]}
+  free:{t:'cl'},items:[mkQ(1),mkQ(2),mkQ(3),mkQr(3)]},
+ {id:'sem',chip:'Bonus : semaines et jours',title:'Les semaines et les jours',
+  intro:`<p class="big"><b>1 semaine = 7 jours</b> et <b>1 jour = 24 h</b>.</p><p>Touche une boîte pour l'ouvrir et voir ce qu'il y a dedans. Ajoute des boîtes avec les boutons.</p>`,
+  free:{t:'ex',u:'sem',boxes:1},items:[mkDown('sem',2),mkDown('sem',4),mkDown('sem',3),mkDown('j',2)]}
 ];
-
 const MEMO=`<div class="memo"><h3>À écrire par cœur</h3>
 <div class="mrow"><span>1 semaine = <b>7 jours</b></span><span>1 jour = <b>24 h</b></span></div>
 <div class="mrow"><span>1 h = <b>60 min</b></span><span>1 min = <b>60 s</b></span></div>
@@ -325,9 +335,58 @@ function Clock(el,cfg){let on=[false,false,false,false],show=!cfg.hide;
   el.innerHTML=`<div class="manip clockwrap">${clockSVG(on)}<div><p class="zlabel">Touche un quart de la pendule pour le colorier.</p><div class="tot tot2">${txt(n)}</div><p class="zlabel">La même heure en bande : chaque part = 15 min</p><div class="ruler">${on.map(v=>`<span class="${v?'on':''}">15 min</span>`).join('')}</div><button class="btn sec sm" data-r>Effacer</button></div></div>`};
  el.onclick=e=>{const p=e.target.closest('[data-q]');if(p){const i=+p.getAttribute('data-q');on[i]=!on[i];draw();return}if(e.target.closest('[data-r]')){on=[false,false,false,false];draw()}};
  draw();return{show(){show=true;draw()}}}
-const mountManip=(el,cfg)=>cfg.t==='cl'?Clock(el,cfg):Exch(el,cfg);
-const cfgFor=it=>it.kind==='down'?{t:'ex',u:it.u,boxes:it.a,bars:it.b/U[it.u].bar}:it.kind==='up'?{t:'ex',u:it.u,bars:it.total/U[it.u].bar}:{t:'cl',hide:true};
-const hintFor=it=>it.kind==='down'?'Ouvre les boîtes, puis compte tout.':it.kind==='up'?`Range les barres dans les boîtes de ${U[it.u].g}, puis compte les boîtes et ce qui reste.`:it.kind==='q'?`Colorie ${FR[it.n]} de la pendule, puis compte les minutes.`:`Colorie ${15*it.n} min sur la pendule (chaque part = 15 min) : combien de quarts ?`;
+const PCOL={60:'#ffc21a',15:'#8b5cf6',10:'#13a99c',5:'#ff5f3f'};
+const objN=cu=>cu==='h'?{one:'horloge',full:'horloge pleine',fulls:'horloges pleines',pl:'horloges'}:{one:'chronomètre',full:'chronomètre plein',fulls:'chronomètres pleins',pl:'chronomètres'};
+function sector(c0,len,col){const C=60,R=50;if(len>=60)return `<circle cx="${C}" cy="${C}" r="${R}" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+ const a0=(-90+c0*6)*Math.PI/180,a1=(-90+(c0+len)*6)*Math.PI/180,f=x=>x.toFixed(1);
+ return `<path d="M${C} ${C} L${f(C+R*Math.cos(a0))} ${f(C+R*Math.sin(a0))} A${R} ${R} 0 ${len>30?1:0} 1 ${f(C+R*Math.cos(a1))} ${f(C+R*Math.sin(a1))} Z" fill="${col}" stroke="#fff" stroke-width="2.5"/>`}
+function faceSVG(segs,cu,full){const ch=cu==='s',ring=full?'#e0a100':ch?'#5b3fd6':'#06666b',f=x=>x.toFixed(1);
+ let s=`<svg viewBox="0 ${ch?-12:0} 120 ${ch?132:120}" class="face" aria-hidden="true">${ch?`<rect x="51" y="-12" width="18" height="10" rx="3" fill="${ring}"/>`:''}<circle cx="60" cy="60" r="55" fill="#fff" stroke="${ring}" stroke-width="${full?8:5}"/>`;
+ segs.forEach(g=>s+=sector(g.c0,g.len,g.col));
+ for(let m=0;m<60;m+=5){const a=(-90+m*6)*Math.PI/180,r2=m%15?45:40;s+=`<line x1="${f(60+51*Math.cos(a))}" y1="${f(60+51*Math.sin(a))}" x2="${f(60+r2*Math.cos(a))}" y2="${f(60+r2*Math.sin(a))}" stroke="${ring}" stroke-width="${m%15?1.5:3}"/>`}
+ if(full)s+=`<circle cx="60" cy="60" r="24" fill="#fff" opacity=".92"/><text x="60" y="69" text-anchor="middle" class="fl">1 ${ch?'min':'h'}</text>`;
+ return s+'</svg>'}
+function FillClock(el,cfg){const cu=cfg.u,u=U[cu],sm=u.small,bg=u.big,O=objN(cu),pieces=cfg.pieces||[60,15,10,5],tgt=cfg.target;let P=[],show=!!cfg.show,popAt=-1,warn='';
+ const T=()=>P.reduce((a,b)=>a+b,0);
+ const big=t=>{const a=Math.floor(t/60),b=t%60;return a?fmtBig(cu,a,b):`${b} ${sm}`};
+ const draw=()=>{const t=T(),full=Math.floor(t/60),rest=t%60,cl=[[]];let c=0;
+  P.forEach(p=>{let r=p;while(r>0){const k=Math.min(r,60-c);cl[cl.length-1].push({c0:c,len:k,col:PCOL[p]});c+=k;r-=k;if(c===60){cl.push([]);c=0}}});
+  const faces=cl.map((g,i)=>{const fl=i<full,len=fl?60:rest;return `<div class="fc${fl&&i===popAt?' pop':''}">${faceSVG(g,cu,fl)}<div class="fcap">${fl?`<b>1 ${bg}</b> = 60 ${sm}`:len?`<b>${len} ${sm}</b>`:'vide'}</div></div>`}).join('');
+  let cnt;
+  if(!tgt)cnt=`Tu as posé <b>${t} ${sm}</b>`;
+  else if(tgt.dir==='up')cnt=`Tu as posé <b>${t} ${sm}</b> · objectif : <b>${tgt.total} ${sm}</b>`;
+  else cnt=`Tu as posé <b>${big(t)}</b> · objectif : <b>${big(tgt.total)}</b>`;
+  let st='';
+  if(tgt&&t===tgt.total)st=`<div class="fb ok">C'est bon ! ${tgt.dir==='up'?`Lis maintenant tes ${O.pl} : combien de ${O.fulls} ? Combien de ${sm} en plus ?`:`Compte maintenant : chaque ${O.full} = 60 ${sm}.`}</div>`;
+  else if(tgt&&t>tgt.total)st=`<div class="fb ko">C'est trop ! Enlève le dernier morceau.</div>`;
+  let eq='';
+  if(cfg.demo&&t){const p=pieces[0];eq=`<div class="tot2">${P.length<=12?P.join(' + ')+' = ':''}<b>${t} ${sm}</b></div>${t>=60?`<div class="fb ok">${60/p} morceaux de ${p} ${sm} = 60 ${sm} = <b>1 ${bg}</b> : ${O.one==='horloge'?"l'horloge est pleine":'le chronomètre est plein'} !${t>60?` La suite passe dans ${O.one==='horloge'?'une nouvelle horloge':'un nouveau chronomètre'}.`:''}</div>`:''}`}
+  else if(show&&t){const parts=[...Array(full).fill(60),...(rest?[rest]:[])];eq=`<div class="tot2">${parts.length>1?parts.join(' + ')+' = ':''}<b>${t} ${sm}</b> = <b>${big(t)}</b></div>`}
+  const btns=pieces.map(p=>`<button class="pc" data-p="${p}" style="--pc:${PCOL[p]}">${p===60?`+ 1 ${O.full} (60 ${sm})`:`+ ${p} ${sm}`}</button>`).join('');
+  el.innerHTML=`<div class="manip${cu==='s'?' chr':''}"><div class="faces">${faces}</div><div class="tot">${cnt}</div>${eq}${st}${warn}<div class="row">${btns}</div><div class="row"><button class="btn sec sm" data-undo>Enlever le dernier</button><button class="btn sec sm" data-reset>Recommencer</button></div></div>`;
+  popAt=-1;warn=''};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;
+  if(b.dataset.p){const p=+b.dataset.p,t=T();if(t+p>420){warn=`<div class="fb tip">Ça fait beaucoup ! Enlève des morceaux ou recommence.</div>`}else{P.push(p);const a=Math.floor(t/60),z=Math.floor((t+p)/60);if(z>a)popAt=z-1}}
+  else if(b.hasAttribute('data-undo'))P.pop();
+  else if(b.hasAttribute('data-reset'))P=[];
+  else return;
+  draw()};
+ draw();return{show(){show=true;draw()}}}
+function Bar(el,it){const cu=it.u,u=U[cu],sm=u.small,bg=u.big;let n=0,msg='';
+ const draw=()=>{
+  if(it.kind==='up'){const T=it.total,rest=T-n*60;
+   const blocks=Array.from({length:n},()=>`<div class="bb full" style="flex:60"><b>60 ${sm}</b><span>= 1 ${bg}</span></div>`).join('')+(rest>0?`<div class="bb rest" style="flex:${rest}"><b>?</b><span>reste</span></div>`:'');
+   el.innerHTML=`<div class="manip"><p class="zlabel">Le schéma en barre : chaque case jaune = 60 ${sm} = 1 ${bg}</p><div class="bartop">${T} ${sm}</div><div class="barrow">${blocks}</div>${msg}<div class="row"><button class="btn sec sm" data-add>+ une case de 60 ${sm}</button><button class="btn sec sm" data-reset>Recommencer</button></div></div>`}
+  else el.innerHTML=`<div class="manip"><p class="zlabel">Le schéma en barre : ${it.left}. Écris combien de ${sm} il y a dans chaque case de 1 ${bg}, puis additionne.</p><div class="barrow">${Array.from({length:it.a},(_,i)=>`<div class="bb full" style="flex:60"><b>1 ${bg}</b><span><input class="num mini" type="text" inputmode="numeric" data-i="${i}" aria-label="${sm} dans 1 ${bg}"> ${sm}</span></div>`).join('')}${it.b?`<div class="bb rest" style="flex:${it.b}"><b>${it.b} ${sm}</b></div>`:''}</div></div>`};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b||!el.contains(b))return;
+  if(b.hasAttribute('data-add')){const T=it.total;if((n+1)*60>T){const r=T-n*60;msg=r?`<div class="fb tip">Il reste moins de 60 ${sm} : on ne peut plus faire une case de 60. Combien reste-t-il ? (${T} − ${n*60} = ?)</div>`:`<div class="fb tip">Il ne reste rien : ce sont des ${bg==='h'?'heures':'minutes'} pile.</div>`}else{n++;msg=''}}
+  else if(b.hasAttribute('data-reset')){n=0;msg=''}
+  draw()};
+ el.oninput=e=>{const x=e.target.closest('input[data-i]');if(x)x.classList.toggle('ok',x.value.trim()==='60')};
+ draw()}
+const mountManip=(el,cfg)=>cfg.t==='cl'?Clock(el,cfg):cfg.t==='fc'?FillClock(el,cfg):Exch(el,cfg);
+const cfgFor=it=>(it.u==='h'||it.u==='s')&&(it.kind==='down'||it.kind==='up')?{t:'fc',u:it.u,target:{dir:it.kind,total:it.total}}:it.kind==='down'?{t:'ex',u:it.u,boxes:it.a,bars:it.b/U[it.u].bar}:it.kind==='up'?{t:'ex',u:it.u,bars:it.total/U[it.u].bar}:{t:'cl',hide:true};
+const hintFor=it=>(it.u==='h'||it.u==='s')&&it.kind==='down'?`Pose ${it.left} avec des ${objN(it.u).fulls} et des morceaux, puis compte les ${U[it.u].small}.`:(it.u==='h'||it.u==='s')&&it.kind==='up'?`Pose des morceaux jusqu'à ${it.total} ${U[it.u].small}, puis lis tes ${objN(it.u).pl}.`:it.kind==='down'?'Ouvre les boîtes, puis compte tout.':it.kind==='up'?`Range les barres dans les boîtes de ${U[it.u].g}, puis compte les boîtes et ce qui reste.`:it.kind==='q'?`Colorie ${FR[it.n]} de la pendule, puis compte les minutes.`:`Colorie ${15*it.n} min sur la pendule (chaque part = 15 min) : combien de quarts ?`;
 
 /* ---------- réponses ---------- */
 function inputs(a,id){const I=s=>`<input class="num" type="text" inputmode="numeric" autocomplete="off" id="${id}${s}" aria-label="réponse">`;
@@ -347,7 +406,7 @@ function diag(it,g){const o={msg:'',err:null},u=U[it.u];
    if(g===it.a*100+it.b){o.err='b100';o.msg=it.u==='h'?"Attention : 1 h, ce n'est pas 100 min ! 1 h = 60 min.":"Attention : 1 min, ce n'est pas 100 s ! 1 min = 60 s."}
    else if(it.b&&g===it.a*u.g){o.err='oubli';o.msg=`Tu as oublié d'ajouter les ${it.b} ${u.small} qui restent !`}
    else if(g<it.a*u.g){o.err='sens';o.msg=`Attention au sens : une ${it.u==='h'?'minute':'seconde'} est plus petite, donc il en faut beaucoup plus. Le nombre doit être plus grand !`}
-   else o.msg=`Chaque boîte vaut ${u.g} ${u.small} : compte de ${u.g} en ${u.g}.`}
+   else o.msg=`1 ${u.big} = 60 ${u.small} : compte de 60 en 60, puis ajoute ce qui reste.`}
   else o.msg=it.u==='sem'?'1 semaine = 7 jours : compte de 7 en 7.':'1 jour = 24 h : compte de 24 en 24.'}
  else if(it.kind==='up'){const arr=Array.isArray(g),first=arr?g[0]:g;
   if(arr&&g[1]>=u.g){o.err='b100';o.msg=`${g[1]} ${u.small}, c'est ${u.g} ou plus ! Fais encore un paquet de ${u.g}.`}
@@ -362,6 +421,10 @@ function diag(it,g){const o={msg:'',err:null},u=U[it.u];
  return o}
 function corr(it){
  if(it.kind==='q'||it.kind==='qr')return `<div class="corr corrq">${clockSVG(it.n,true)}<div class="eq">${FR[it.n]} h = ${it.n>1?`${it.n} × 15 min = `:''}${15*it.n} min</div></div>`;
+ if(it.u==='h'||it.u==='s'){const T=it.total,full=Math.floor(T/60),rest=T%60,u=U[it.u],parts=[...Array(full).fill(60),...(rest?[rest]:[])];
+  const faces=parts.map(l=>`<div class="fc sm">${faceSVG([{c0:0,len:l,col:l===60?PCOL[60]:PCOL[10]}],it.u,l===60)}<div class="fcap">${l===60?`1 ${u.big}`:`${l} ${u.small}`}</div></div>`).join('');
+  const eq=it.kind==='down'?`${it.left} = ${parts.length>1?parts.join(' + ')+' = ':''}<b>${T} ${u.small}</b>`:`${T} ${u.small} = ${parts.length>1?parts.join(' + '):parts[0]} → <b>${fmtBig(it.u,it.q,it.r)}</b>`;
+  return `<div class="corr"><div class="faces">${faces}</div><div class="eq">${eq}</div></div>`}
  const u=U[it.u],bl=[];let eq;
  const nb=it.kind==='down'?it.a:it.q,rest=it.kind==='down'?it.b:it.r;
  for(let i=0;i<nb;i++)bl.push([u.g,u.boxTop,`${u.g} ${u.small}`]);
@@ -413,14 +476,14 @@ function runQuiz(root,mode){
   if(mode==='aide')['h','s','q'].forEach(c=>{const r=res.filter(x=>x.it.cat===c);if(r.filter(x=>x.ok).length>=2)keyMsg+=setKey(c,1)});
   const rows=['sem','h','s','q'].map(c=>{const r=res.filter(x=>x.it.cat===c);if(!r.length)return '';const ok=r.filter(x=>x.ok).length;
    const tag=ok===r.length?['g','Compris !']:ok*2>=r.length?['o','Presque']:['r','Pas encore compris'];
-   const les=[...new Set(r.filter(x=>!x.ok).map(x=>x.it.kind==='up'?'inv':c))];
-   return `<div class="bl"><b>${CATN[c]}</b><span>${ok} / ${r.length}</span><span class="tag ${tag[0]}">${tag[1]}</span>${les.map(l=>`<button class="btn sec sm" data-go="${l}">Revoir : ${LESSONS.find(L=>L.id===l).chip}</button>`).join('')}</div>`}).join('');
+   const VW={h:['hm','','Heures ↔ minutes'],s:['ms','','Minutes ↔ secondes'],q:['qt','q',"Quarts d'heure"],sem:['qt','sem','Semaines et jours']}[c];
+   return `<div class="bl"><b>${CATN[c]}</b><span>${ok} / ${r.length}</span><span class="tag ${tag[0]}">${tag[1]}</span>${ok<r.length?`<button class="btn sec sm" data-view="${VW[0]}"${VW[1]?` data-sub="${VW[1]}"`:''}>Revoir : ${VW[2]}</button>`:''}</div>`}).join('');
   const EM={b100:"Tu as parfois compté comme si 1 h = 100 min. Retiens : 1 h = 60 min et 1 min = 60 s.",sens:"Parfois, tu as converti dans le mauvais sens. D'une grande unité vers une petite, le nombre devient plus grand.",oubli:"Tu as parfois oublié les minutes (ou les secondes) qui restent.",pend:"Sur la pendule, le chiffre n'est pas le nombre de minutes : le 3 = 15 min, le 6 = 30 min, le 9 = 45 min."};
   const errs=[...new Set(res.map(x=>x.err).filter(Boolean))];
   const nOk=res.filter(x=>x.ok).length;
   root.innerHTML=`<div class="card"><h2>Mon bilan</h2><p class="big">Tu as réussi <b>${nOk} / ${res.length}</b> questions. ${nOk===res.length?'Parfait !':nOk>=res.length/2?'Tu progresses !':'Tu apprends : continue en manipulant.'}</p>${keyMsg}<div class="bil">${rows}</div>
   ${errs.length?`<h3>Ce que tu dois retenir</h3>${errs.map(e=>`<div class="fb tip">${EM[e]}</div>`).join('')}`:''}
-  <div class="row">${mode==='aide'?`<button class="btn" data-view="quiz">Étape suivante : quiz sans aide</button><button class="btn sec" data-go="mix">Refaire ce quiz</button>`:`<button class="btn" data-view="quiz">Refaire un quiz sans aide</button><button class="btn sec" data-view="schema">Passer au schéma</button>`}</div></div>${memoAfter()}`;
+  <div class="row">${mode==='aide'?`<button class="btn" data-view="quiz">Étape suivante : quiz sans aide</button><button class="btn sec" data-view="quiz">Refaire un quiz avec aide</button>`:`<button class="btn" data-view="quiz">Refaire un quiz sans aide</button><button class="btn sec" data-view="schema">Passer au schéma</button>`}</div></div>${memoAfter()}`;
   root.scrollIntoView({block:'start'})};
  step()}
 
@@ -550,20 +613,22 @@ function vHome(){
  <section class="card"><h2>Mes clés</h2><div class="keys">${KEYS.map(k=>{const st=S.keys[k.id].st;return `<div class="kc${st===2?' g':''}">${keySVG(st)}<h3>${k.nm}</h3><div>${k.sub}</div><p class="kst">${st===2?'Dorée !':st===1?'Argentée : réussie avec aide':'Pas encore'}</p>${st<2?`<p>${k.how}</p>`:''}</div>`}).join('')}</div></section>
  <section class="card"><h2>Mon parcours</h2><div class="sean">
   <div class="se"><h3>Séance 1 · environ 20 min</h3><ol>
-   <li><button class="lk" data-view="learn" data-sub="sem">J'apprends en manipulant (5 petites leçons)</button></li>
-   <li><button class="lk" data-view="memo">Je lis et j'apprends l'aide-mémoire</button></li>
-   <li><button class="lk" data-view="learn" data-sub="mix">Le quiz mélangé, avec aide</button> → clés argentées</li>
+   <li><button class="lk" data-view="hm">Heures ↔ minutes : je regarde, je manipule, niveaux 1 et 2</button></li>
+   <li><button class="lk" data-view="ms">Minutes ↔ secondes : pareil avec le chronomètre</button></li>
+   <li><button class="lk" data-view="qt">Les quarts d'heure</button></li>
+   <li><button class="lk" data-view="memo">J'apprends l'aide-mémoire</button></li>
    <li>J'écris l'aide-mémoire par cœur sur ma feuille.</li></ol></div>
   <div class="se"><h3>Séance 2 · environ 20 min, à un autre moment</h3><ol>
-   <li>J'écris l'aide-mémoire par cœur (avant le quiz).</li>
-   <li><button class="lk" data-view="quiz">Le quiz sans aide</button> → clés dorées</li>
+   <li>J'écris l'aide-mémoire par cœur.</li>
+   <li><button class="lk" data-view="quiz">Le quiz avec aide, puis le quiz sans aide</button> → clés argentées puis dorées</li>
    <li><button class="lk" data-view="schema">Le schéma : je regarde et je m'entraîne</button></li>
-   <li><button class="lk" data-view="pb">Les problèmes</button> → clé dorée du schéma</li></ol></div></div>
+   <li><button class="lk" data-view="pb">Les problèmes</button> → clé dorée du schéma</li></ol>
+   <p class="small">Si c'est encore difficile : refais le niveau 3 des onglets 1 et 2.</p></div></div>
   <p class="warn" style="margin-top:14px">Pas plus de 20 minutes à la fois : ton cerveau continue d'apprendre pendant que tu dors !</p></section>
  <details class="card parents"><summary>Pour les parents (à lire avant de commencer)</summary><ul>
   <li>Le parcours se fait en <b>deux séances courtes</b> (environ 20 min chacune), à deux moments différents. Mieux vaut court et réussi que long et fatigant.</li>
   <li>Préparez une <b>feuille de brouillon et un crayon</b> : votre enfant écrit l'aide-mémoire de mémoire avant chaque quiz, puis à nouveau après.</li>
-  <li>En cas de blocage, ne donnez pas la réponse : proposez à votre enfant de <b>manipuler</b> (les boîtes, la pendule) ou de dessiner sur sa feuille.</li>
+  <li>En cas de blocage, ne donnez pas la réponse : proposez à votre enfant de <b>manipuler</b> (les horloges, la pendule) ou de dessiner sur sa feuille.</li>
   <li><b>Récompense :</b> choisissez ensemble, avant de commencer, une petite récompense que votre enfant obtiendra quand les 4 clés seront dorées (choisir le dessert, une histoire en plus, un moment de jeu avec vous…). Les clés argentées montrent déjà ses progrès : félicitez votre enfant !</li>
   <li>Les clés restent enregistrées sur cette tablette, dans ce navigateur.</li></ul>
   <div class="rz"><button class="btn sec sm" data-rz>Remettre les clés à zéro</button></div></details>`;
@@ -572,19 +637,57 @@ function vHome(){
   if(e.target.closest('[data-rz]'))r.innerHTML=`<span>Tout effacer ? </span><button class="btn sm" data-yes>Oui</button><button class="btn sec sm" data-no>Non</button>`;
   else if(e.target.closest('[data-yes]')){const n=S.name;S=blank();S.name=n;save();vHome()}
   else if(e.target.closest('[data-no]'))r.innerHTML=`<button class="btn sec sm" data-rz>Remettre les clés à zéro</button>`}}
-function vLearn(sub){
- main.innerHTML=`<div class="card"><h2>J'apprends en manipulant</h2><p>Fais les leçons dans l'ordre, puis le quiz mélangé.</p><div class="chips">${LESSONS.map(L=>`<button class="chip${sub===L.id?' on':''}" data-go="${L.id}">${S.done[L.id]?'✓ ':''}${L.chip}</button>`).join('')}<button class="chip star${sub==='mix'?' on':''}" data-go="mix">Quiz mélangé (avec aide)</button></div></div><div class="lz"></div>`;
- const z=qs(main,'.lz');
- if(!sub){z.innerHTML=`<div class="card"><p class="big">Commence par l'<b>Échauffement</b>. Chaque leçon est courte : tu explores, puis tu fais 4 petits exercices.</p><button class="btn" data-go="sem">Commencer</button></div>`;return}
- if(sub==='mix'){z.innerHTML=`<div class="card"><h2>Quiz mélangé, avec aide</h2><p class="big">8 questions comme dans l'évaluation. Si tu hésites, touche « J'ai besoin de manipuler » <b>avant</b> de valider.</p><p>Réussis 2 questions d'un même type pour gagner sa clé argentée.</p><button class="btn" data-s>Commencer</button></div>`;qs(z,'[data-s]').onclick=()=>gate(()=>runQuiz(z,'aide'));return}
- runLesson(z,LESSONS.find(L=>L.id===sub))}
+function vQt(sub){sub=sub||'q';
+ main.innerHTML=`<div class="card"><h2>Les quarts d'heure</h2><div class="chips">${LESSONS.map(L=>`<button class="chip${sub===L.id?' on':''}" data-go="${L.id}">${S.done[L.id]?'✓ ':''}${L.chip}</button>`).join('')}</div></div><div class="lz"></div>`;
+ runLesson(qs(main,'.lz'),LESSONS.find(L=>L.id===sub)||LESSONS[0])}
+function vConv(cu){const u=U[cu],sm=u.small,bg=u.big,O=objN(cu),Big=cu==='h'?'heure':'minute',sml=cu==='h'?'minutes':'secondes';
+ let lv=1,dir='mix';
+ main.innerHTML=`<div class="card"><h2>${cu==='h'?'Heures ↔ minutes':'Minutes ↔ secondes'}</h2>
+  <p class="big"><b>1 ${Big} = 60 ${sml}.</b> ${cu==='h'?'Une horloge pleine = 1 h = 60 min.':'Un chronomètre plein = 1 min = 60 s.'}</p>
+  <p class="warn">Attention : 1 ${bg}, ce n'est pas 100 ${sm} !</p>
+  <h3>Regarde : je remplis ${cu==='h'?"l'horloge":'le chronomètre'}</h3><p>Choisis la taille des morceaux, puis touche le bouton jusqu'à ce que ${cu==='h'?"l'horloge soit pleine":'le chronomètre soit plein'}.</p>
+  <div class="chips" data-k="dp"><button class="chip on" data-p="10">de 10 en 10</button><button class="chip" data-p="15">de 15 en 15</button><button class="chip" data-p="5">de 5 en 5</button></div><div class="dm"></div></div>
+ <div class="card"><h2>Je manipule librement</h2><p>Choisis tes morceaux : ${O.full}, 15, 10 ou 5 ${sm}. Quand ${cu==='h'?'une horloge est pleine':'un chronomètre est plein'}, la suite passe dans ${cu==='h'?'la suivante':'le suivant'}.</p><div class="fr"></div></div>
+ <div class="card"><h2>Je m'entraîne</h2>
+  <p class="zlabel">1. Choisis ton niveau</p><div class="chips" data-k="lv">${[[1,'Niveau 1 : je manipule'],[2,'Niveau 2 : je fais le schéma'],[3,'Niveau 3 : je réponds directement']].map(([v,t])=>`<button class="chip${v===1?' on':''}" data-v="${v}">${S.done[cu+v]?'✓ ':''}${t}</button>`).join('')}</div>
+  <p class="zlabel">2. Choisis le sens</p><div class="chips" data-k="dr">${[['up',`${sm} → ${bg}`],['down',`${bg} → ${sm}`],['mix','Les deux']].map(([v,t])=>`<button class="chip${v==='mix'?' on':''}" data-v="${v}">${t}</button>`).join('')}</div>
+  <button class="btn" data-go2>Commencer 6 exercices</button><div class="ex"></div></div>`;
+ const demo=p=>FillClock(qs(main,'.dm'),{u:cu,pieces:[p],demo:true});
+ demo(10);FillClock(qs(main,'.fr'),{u:cu,show:true});
+ main.querySelectorAll('[data-k] .chip').forEach(c=>c.onclick=()=>{const k=c.parentElement.dataset.k;c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  if(k==='dp')demo(+c.dataset.p);else if(k==='lv')lv=+c.dataset.v;else dir=c.dataset.v});
+ qs(main,'[data-go2]').onclick=()=>runConv(qs(main,'.ex'),cu,lv,dir)}
+function genConv(cu,dir,first){const r=first?10*ri(1,5):5*ri(0,11);
+ return dir==='up'?mkUp(cu,60*ri(1,3)+(r||5*ri(1,11))):mkDown(cu,ri(1,3),r)}
+function runConv(ex,cu,lv,dir){const items=[],seen=new Set();let g=0;
+ while(items.length<6&&g++<200){const d=dir==='mix'?(items.length%2?'down':'up'):dir,it=genConv(cu,d,items.length===0&&lv===1);if(seen.has(it.left))continue;seen.add(it.left);items.push(it)}
+ let i=0,ok=0;const O=objN(cu),bg=U[cu].big;
+ const next=()=>{
+  if(i>=items.length){if(ok>=5){S.done[cu+lv]=1;save()}const km=lv>=2&&ok>=5?setKey(cu,1):'';
+   ex.innerHTML=`<div class="fb ${ok>=5?'ok':'tip'}">Tu as réussi ${ok} / ${items.length} exercices du premier coup.</div>${km}<p class="big">${ok>=5?(lv<3?`Bravo ! Tu peux passer au <b>niveau ${lv+1}</b>.`:'Bravo ! Tu sais faire sans aide. Va faire le quiz sans aide.'):'Refais une série au même niveau : chaque série te fait progresser.'}</p><div class="row">${ok>=5&&lv<3?`<button class="btn" data-up>Passer au niveau ${lv+1}</button>`:''}<button class="btn sec" data-again>Refaire une série</button></div>${memoAfter()}`;
+   const up=qs(ex,'[data-up]');if(up)up.onclick=()=>{const c=main.querySelector(`[data-k="lv"] [data-v="${lv+1}"]`);if(c)c.click();runConv(ex,cu,lv+1,dir)};
+   qs(ex,'[data-again]').onclick=()=>runConv(ex,cu,lv,dir);return}
+  const it=items[i];let tries=0;
+  const hint=lv===1?(i===0?`Pour commencer, utilise des ${O.fulls} et des morceaux de 10. `:'')+hintFor(it):lv===2?(it.kind==='up'?`Ajoute des cases de 60 tant que c'est possible, puis trouve ce qui reste.`:`Écris 60 sous chaque case de 1 ${bg}, puis additionne.`):'';
+  ex.innerHTML=`<p class="prog">Exercice ${i+1} / ${items.length} · niveau ${lv}</p>${hint?`<p>${hint}</p>`:''}<div class="q"><span>${it.left} =</span>${inputs(it.ans,'c')}</div><div class="hp"></div><div class="row"><button class="btn" data-v>Valider</button></div><div class="cf"></div>`;
+  const hp=qs(ex,'.hp'),cf=qs(ex,'.cf'),vb=qs(ex,'[data-v]');let m=null;
+  if(lv===1)m=FillClock(hp,{u:cu,target:{dir:it.kind,total:it.total},pieces:i===0?[60,10]:undefined});
+  else if(lv===2)Bar(hp,it);
+  else hp.innerHTML=`<p class="brouillon">Tu peux dessiner des ${O.pl} ou un schéma sur ta feuille de brouillon.</p>`;
+  const done=html=>{vb.disabled=true;lock(ex);if(m)m.show();cf.innerHTML=html+`<button class="btn teal" data-n>${i+1<items.length?'Suivant':'Voir mon résultat'}</button>`;qs(cf,'[data-n]').onclick=()=>{i++;next();ex.scrollIntoView({block:'start'})}};
+  vb.onclick=()=>{const g=readAns(it.ans,ex,'c');if(g===null){cf.innerHTML=`<div class="fb tip">Écris ta réponse d'abord.</div>`;return}
+   if(check(it.ans,g)){if(tries===0)ok++;done(`<div class="fb ok">Juste ! ${praise()}</div>${corr(it)}`);return}
+   tries++;const d=diag(it,g);
+   if(tries<2&&lv<3)cf.innerHTML=`<div class="fb ko">Pas encore. ${d.msg} Essaie encore.</div>`;
+   else done(`<div class="fb ko">${d.msg}</div><p><b>Regarde la correction :</b></p>${corr(it)}`)}};
+ next()}
 function runLesson(z,L){const idx=LESSONS.indexOf(L);
  z.innerHTML=`<div class="card"><h2>${L.title}</h2>${L.intro}<h3>J'explore</h3><div class="fx"></div></div><div class="card"><h2>À toi !</h2><div class="li"></div></div>`;
  mountManip(qs(z,'.fx'),Object.assign({free:true,show:true},L.free));
  const li=qs(z,'.li');let i=0;
  const next=()=>{
   if(i>=L.items.length){S.done[L.id]=1;save();const nx=LESSONS[idx+1];
-   li.innerHTML=`<div class="fb ok">Bravo ! Leçon terminée.</div>${nx?`<button class="btn" data-go="${nx.id}">Leçon suivante : ${nx.chip}</button>`:`<button class="btn" data-go="mix">Le quiz mélangé (avec aide)</button>`}`;return}
+   li.innerHTML=`<div class="fb ok">Bravo ! Leçon terminée.</div>${nx?`<button class="btn" data-go="${nx.id}">Leçon suivante : ${nx.chip}</button>`:`<button class="btn" data-view="quiz">Aller aux quiz</button>`}`;return}
   const it=L.items[i];let tries=0;
   li.innerHTML=`<p class="prog">Exercice ${i+1} / ${L.items.length}</p><p>${hintFor(it)}</p><div class="q"><span>${it.left} =</span>${inputs(it.ans,'l')}</div><div class="lm"></div><div class="row"><button class="btn" data-v>Valider</button></div><div class="lf"></div>`;
   const m=mountManip(qs(li,'.lm'),cfgFor(it)),lf=qs(li,'.lf'),vb=qs(li,'[data-v]');
@@ -592,7 +695,7 @@ function runLesson(z,L){const idx=LESSONS.indexOf(L);
   vb.onclick=()=>{const g=readAns(it.ans,li,'l');if(g===null){lf.innerHTML=`<div class="fb tip">Écris ta réponse d'abord.</div>`;return}
    if(check(it.ans,g)){m.show();done(`<div class="fb ok">Juste ! ${praise()}</div>${corr(it)}`);return}
    tries++;const d=diag(it,g);
-   if(tries<2)lf.innerHTML=`<div class="fb ko">Pas encore. ${d.msg} ${it.cat==='q'?'Utilise la pendule':'Utilise les boîtes'} et essaie encore.</div>`;
+   if(tries<2)lf.innerHTML=`<div class="fb ko">Pas encore. ${d.msg} ${it.cat==='q'?'Utilise la pendule':'Ouvre les boîtes'} et essaie encore.</div>`;
    else{m.show();done(`<div class="fb ko">${d.msg}</div><p><b>Regarde la correction :</b></p>${corr(it)}`)}}};
  next()}
 function vMemo(){
@@ -603,7 +706,10 @@ function vMemo(){
  qs(main,'[data-t]').onclick=()=>{let ok=0;main.querySelectorAll('.mt1 input').forEach(x=>{const good=Number(x.value.trim())===MT[+x.dataset.i][1]&&x.value.trim()!=='';x.className='num '+(good?'ok':'ko');if(good)ok++});
   qs(main,'.mtf').innerHTML=ok===MT.length?`<div class="fb ok">Tout est juste ! Maintenant, écris-le sur ta feuille sans regarder.</div>`:`<div class="fb ko">${ok} / ${MT.length} justes. Regarde l'aide-mémoire, puis recommence.</div>`}}
 function vQuiz(){
- main.innerHTML=`<div class="card"><h2>Quiz sans aide</h2><p class="big">10 questions comme dans l'évaluation, <b>sans manipuler</b>.</p><p class="brouillon">Tu as le droit de dessiner ou d'écrire sur ta feuille de brouillon : des boîtes de 60, une pendule…</p><p>3 bonnes réponses de suite sur un même type = clé dorée !</p>${minikeys(['h','s','q'])}<button class="btn" data-s>Commencer</button></div>`;
+ main.innerHTML=`<div class="card"><h2>Les quiz</h2><p class="big">Avant chaque quiz, tu écris l'aide-mémoire sur ta feuille.</p>${minikeys(['h','s','q'])}<div class="sean">
+  <div class="se"><h3>Quiz avec aide</h3><p>8 questions mélangées. Tu peux manipuler les horloges avant de valider. 2 bonnes réponses d'un même type = clé argentée.</p><button class="btn" data-a>Commencer</button></div>
+  <div class="se"><h3>Quiz sans aide</h3><p>10 questions, sans manipuler. Tu peux dessiner sur ta feuille de brouillon. 3 bonnes réponses de suite = clé dorée !</p><button class="btn" data-s>Commencer</button></div></div></div>`;
+ qs(main,'[data-a]').onclick=()=>gate(()=>runQuiz(main,'aide'));
  qs(main,'[data-s]').onclick=()=>gate(()=>runQuiz(main,'sans'))}
 function vSchema(){G=genG();
  main.innerHTML=`<div class="card"><h2>Le schéma : je fais des sauts</h2>
@@ -613,7 +719,7 @@ function vSchema(){G=genG();
  <div class="card"><h2>Je m'entraîne : le saut jusqu'à l'heure pile</h2><p>C'est le saut le plus important.</p><div class="jt"></div></div>
  <div class="card"><h2>Regarde comment on fait</h2><div class="chips" data-k="d"><button class="chip" data-i="0">Exemple 1 : trouver une durée</button><button class="chip" data-i="1">Exemple 2 : trouver l'heure de fin</button></div><div class="dz"></div></div>
  <div class="card"><h2>À toi, étape par étape</h2><p>Fais au moins 2 exercices pour gagner la clé argentée du schéma.</p><div class="chips" data-k="g">${G.map((_,i)=>`<button class="chip" data-i="${i}">Exercice ${i+1}</button>`).join('')}</div><div class="gz"></div></div>
- <div class="card"><p class="big">Quand tu te sens à l'aise, va dans l'onglet <b>5. Problèmes</b>.</p><button class="btn" data-view="pb">Aller aux problèmes</button></div>`;
+ <div class="card"><p class="big">Quand tu te sens à l'aise, va dans l'onglet <b>7. Problèmes</b>.</p><button class="btn" data-view="pb">Aller aux problèmes</button></div>`;
  Saut(qs(main,'.jt'));
  const runG=i=>{const g=G[i];main.querySelectorAll('[data-k="g"] .chip').forEach((c,j)=>c.classList.toggle('on',j===i));
   runSchema(qs(main,'.gz'),build(g),{mode:'guided',txt:g.txt,onDone:()=>{S.guided++;save();return S.guided>=2?setKey('sc',1)||'':`<p class="small">Encore 1 exercice pour la clé argentée du schéma.</p>`},next:i+1<G.length?()=>runG(i+1):null,nextLabel:'Exercice suivant'})};
@@ -636,13 +742,13 @@ function runPbs(z){
  next()}
 
 /* ---------- navigation ---------- */
-const R={home:vHome,learn:vLearn,memo:vMemo,quiz:vQuiz,schema:vSchema,pb:vPb};
+const R={home:vHome,hm:()=>vConv('h'),ms:()=>vConv('s'),qt:vQt,memo:vMemo,quiz:vQuiz,schema:vSchema,pb:vPb};
 let cur='';
 function go(v,sub){if(!R[v])v='home';cur=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));R[v](sub);window.scrollTo(0,0);try{if(location.hash!=='#'+v)location.hash=v}catch(e){}}
 document.addEventListener('click',e=>{
  const c=e.target.closest('.ch');if(c&&!c.disabled){c.parentElement.querySelectorAll('.ch').forEach(x=>x.classList.toggle('on',x===c));return}
  const md=e.target.closest('[data-memodone]');if(md){S.memo++;save();const s=md.parentElement.querySelector('.mdmsg');if(s)s.textContent=`Bravo ! Écrit par cœur ${S.memo} fois.`;md.disabled=true;return}
- const g=e.target.closest('[data-go]');if(g){go('learn',g.dataset.go);return}
+ const g=e.target.closest('[data-go]');if(g){go('qt',g.dataset.go);return}
  const v=e.target.closest('[data-view]');if(v)go(v.dataset.view,v.dataset.sub)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(R[h]&&h!==cur)go(h)});
 const h0=location.hash.slice(1);go(R[h0]?h0:'home');
